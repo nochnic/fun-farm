@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fun Farm — нет сети</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+    background:linear-gradient(180deg,#78c4f3 0%,#a8dcf8 38%,#d7efd0 62%,#bfe389 100%)}
+  .logo{font-size:72px;line-height:1}
+  h1{margin:0;color:#fff;font-size:30px;text-shadow:0 3px 0 #4c8a1e}
+  p{margin:0;color:#40552a;font-weight:700;font-size:14px;line-height:1.5}
+  button{margin-top:8px;border:0;border-radius:999px;padding:12px 22px;font-family:inherit;font-weight:900;font-size:15px;
+    background:linear-gradient(180deg,#8be05a,#57b52c);color:#1d4b00;box-shadow:0 4px 0 #3d8a1c;cursor:pointer}
+</style>
+</head>
+<body>
+  <div class="logo">🌻</div>
+  <h1>Fun Farm</h1>
+  <p>Нет подключения к интернету.<br>Проверь сеть и попробуй ещё раз.</p>
+  <button type="button" onclick="FFAndroid.retry()">Повторить</button>
+</body>
+</html>

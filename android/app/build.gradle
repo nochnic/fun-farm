@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.funfarm.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.funfarm.app'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            // ключ лежит в android/funfarm.keystore — он же используется в GitHub Actions,
+            // поэтому новые APK ставятся поверх старых без удаления
+            storeFile rootProject.file('funfarm.keystore')
+            storePassword 'funfarm2026'
+            keyAlias 'funfarm'
+            keyPassword 'funfarm2026'
+        }
+    }
+
+    buildTypes {
+        debug {
+            // отладочная сборка
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
