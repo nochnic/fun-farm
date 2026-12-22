@@ -4547,21 +4547,44 @@ function cloudPull(){
     })
     .catch(function(){ if(CLOUD.status !== 'online') CLOUD.status = 'offline'; });
 }
+function cloudAvatar(av, cb){
+  /* аватар для рейтинга: эмодзи — как есть, фото — маленькой картинкой 48x48 */
+  var FALLBACK = '🧑‍🌾';
+  if(!av) return cb(FALLBACK);
+  if(av.indexOf('data:image/') !== 0) return cb(av.length <= 16 ? av : FALLBACK);
+  var img = new Image();
+  img.onload = function(){
+    try{
+      var sz = 48, cv = document.createElement('canvas');
+      cv.width = sz; cv.height = sz;
+      var cx = cv.getContext('2d');
+      var s0 = Math.min(img.width, img.height);
+      cx.drawImage(img, (img.width - s0) / 2, (img.height - s0) / 2, s0, s0, 0, 0, sz, sz);
+      var out = cv.toDataURL('image/jpeg', 0.62);
+      cb(out.length <= 4000 ? out : FALLBACK);
+    }catch(e){ cb(FALLBACK); }
+  };
+  img.onerror = function(){ cb(FALLBACK); };
+  img.src = av;
+}
 function cloudPush(){
   if(!CLOUD.ready) return;
   var xp = Math.floor(S.xp);
-  cloudAuth(function(a){
-    if(!a) return;
-    var av = playerAvatar();
-    if(!av || av.indexOf('data:') === 0 || av.length > 16) av = '🧑‍🌾';
-    var body = { user_id: a.uid, name: playerName().slice(0, 16), avatar: av, xp: xp,
-      coins: Math.floor(S.coins), updated_at: new Date().toISOString() };
-    var h = cloudHeaders(a.token);
-    h['Prefer'] = 'resolution=merge-duplicates,return=minimal';
-    fetch(CLOUD.url + '/rest/v1/' + encodeURIComponent(CLOUD.table) + '?on_conflict=user_id', {
-      method:'POST', headers: h, body: JSON.stringify(body)
-    }).then(function(r){ if(r.ok){ CLOUD.lastXp = xp; CLOUD.status = 'online'; } }).catch(function(){});
+  cloudAvatar(playerAvatar(), function(av){
+    cloudAuth(function(a){
+      if(!a) return;
+      var body = { user_id: a.uid, name: playerName().slice(0, 16), avatar: av, xp: xp,
+        coins: Math.floor(S.coins), updated_at: new Date().toISOString() };
+      var h = cloudHeaders(a.token);
+      h['Prefer'] = 'resolution=merge-duplicates,return=minimal';
+      fetch(CLOUD.url + '/rest/v1/' + encodeURIComponent(CLOUD.table) + '?on_conflict=user_id', {
+        method:'POST', headers: h, body: JSON.stringify(body)
+      }).then(function(r){ if(r.ok){ CLOUD.lastXp = xp; CLOUD.status = 'online'; } }).catch(function(){});
+    });
   });
+}
+function cloudTouch(){
+  if(typeof CLOUD !== 'undefined' && CLOUD && CLOUD.ready){ CLOUD.lastXp = -1; cloudPush(); }
 }
 function cloudSync(){
   if(!CLOUD.ready) return;
@@ -4673,7 +4696,7 @@ function onAvatarFile(ev){
         cx.drawImage(img, (img.width - s0) / 2, (img.height - s0) / 2, s0, s0, 0, 0, size, size);
         S.profile.avatar = cv.toDataURL('image/jpeg', 0.82);
       }catch(e){ S.profile.avatar = reader.result; }
-      save(); renderMenu(); renderRating();
+      save(); renderMenu(); renderRating(); cloudTouch();
       toast('Аватар загружен ✅', 1500);
     };
     img.onerror = function(){ toast('Не получилось прочитать картинку 🙃'); };
@@ -4704,7 +4727,7 @@ function initMenu(){
       if(who) who.textContent = playerName();
       renderRating();
     });
-    ni.addEventListener('change', function(){ save(); renderMenu(); });
+    ni.addEventListener('change', function(){ save(); renderMenu(); cloudTouch(); });
   }
 }
 
@@ -5948,7 +5971,7 @@ function hideSplash(){
 }
 
 /* ====================== ОБНОВЛЕНИЯ ====================== */
-var APP_VERSION = '1.0.0';
+var APP_VERSION = '1.0.1';
 function checkUpdate(){
   if(location.protocol !== 'http:' && location.protocol !== 'https:') return;
   fetch('version.json?ts=' + Date.now(), { cache:'no-store' })
