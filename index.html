@@ -265,7 +265,7 @@ body{
 
 /* ================= Кнопки ================= */
 .btn{
-  border:0;border-radius:14px;padding:10px 14px;font-weight:800;font-size:13.5px;
+  border:0;border-radius:14px;padding:11px 14px;font-weight:800;font-size:14.5px;min-height:44px;
   font-family:inherit;background:linear-gradient(180deg,#ffd75e,#ffb020);color:#6b3d00;
   box-shadow:0 4px 0 #d18b00;cursor:pointer;
   transition:transform .08s, box-shadow .08s, filter .15s;
@@ -481,7 +481,7 @@ body{
 #mapDock{display:flex;gap:8px}
 .dock-btn{flex:1;position:relative;border:0;border-radius:16px;background:rgba(255,255,255,.95);
   padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;
-  font-weight:900;font-size:11.5px;color:#3d5a1e;box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer}
+  font-weight:900;font-size:12.5px;color:#3d5a1e;box-shadow:0 3px 0 rgba(0,0,0,.18);cursor:pointer}
 .dock-btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
 .dock-ic{font-size:22px;line-height:1}
 .dock-btn .dock-dot{top:4px;left:calc(50% + 8px);right:auto}
@@ -518,14 +518,14 @@ body{
 }
 @keyframes slideup{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 12px}
-.sheet-head h3{margin:0;font-size:16.5px;color:#3f7a12;line-height:1.25}
+.sheet-head h3{margin:0;font-size:17.5px;color:#3f7a12;line-height:1.25}
 .sheet-close{
-  width:34px;height:34px;border-radius:50%;border:0;background:#efe8d6;color:#7a6e58;
-  font-size:15px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;flex:none;
+  width:40px;height:40px;border-radius:50%;border:0;background:#efe8d6;color:#7a6e58;
+  font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;line-height:1;flex:none;
 }
 .sheet-coins{font-size:12px;font-weight:800;color:#b07a00;margin:-6px 2px 10px}
-.sheet-note{margin-top:12px;font-size:11.5px;font-weight:700;color:#9a8c70;text-align:center;line-height:1.5}
-.sheet-text{font-size:12.5px;font-weight:700;color:#6b6049;line-height:1.45;margin:0 2px 12px;text-align:center}
+.sheet-note{margin-top:12px;font-size:12.5px;font-weight:700;color:#9a8c70;text-align:center;line-height:1.5}
+.sheet-text{font-size:13.5px;font-weight:700;color:#6b6049;line-height:1.45;margin:0 2px 12px;text-align:center}
 .ta{width:100%;border:2px solid #e6dcc2;border-radius:14px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:#4a3a20;background:#fff;resize:none;word-break:break-all;-webkit-user-select:text;user-select:text}
 
 /* --- семена и рецепты --- */
@@ -582,16 +582,26 @@ body{
 
 /* --- настройки --- */
 .set-row{background:#f6f0df;border-radius:16px;padding:10px 12px;margin-bottom:10px}
-.set-label{font-weight:900;font-size:13.5px;color:#4a3a20;margin-bottom:8px}
+.set-label{font-weight:900;font-size:14.5px;color:#4a3a20;margin-bottom:8px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg-btn{
-  flex:1;min-width:62px;border:0;border-radius:12px;padding:9px 4px;font-family:inherit;
-  font-weight:800;font-size:11.5px;color:#7a6e58;background:#fff;box-shadow:0 2px 0 #e0d6bd;
+  flex:1;min-width:62px;border:0;border-radius:12px;padding:10px 4px;font-family:inherit;
+  font-weight:800;font-size:13px;color:#7a6e58;background:#fff;box-shadow:0 2px 0 #e0d6bd;
   cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2;
 }
 .seg-btn .sic{font-size:17px;line-height:1}
 .seg-btn.on{background:linear-gradient(180deg,#8be05a,#57b52c);color:#1d4b00;box-shadow:0 3px 0 #3d8a1c}
-.set-hint{font-size:10.5px;font-weight:700;color:#9a8c70;margin-top:8px;line-height:1.45}
+.set-hint{font-size:12.5px;font-weight:700;color:#9a8c70;margin-top:8px;line-height:1.45}
+.set-danger{margin-top:14px;background:#fff1ea;border-radius:16px;padding:10px 12px}
+.set-danger summary{font-weight:900;font-size:14px;color:#8a2c14;cursor:pointer;list-style:none}
+.set-danger summary::-webkit-details-marker{display:none}
+.set-danger summary::after{content:' ▾';float:right}
+.set-danger[open] summary::after{content:' ▴'}
+.set-danger .set-hint{margin:8px 0}
+.prof-box{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff7dc;border-radius:18px;padding:14px;margin-bottom:10px}
+.prof-av{position:relative;border:0;background:none;padding:0;margin:0;cursor:pointer;line-height:1}
+.prof-av .ava{width:88px;height:88px;font-size:42px}
+.prof-tip{font-size:12.5px;font-weight:800;color:#8a7c62}
 
 /* ================= Тост ================= */
 .toast{
@@ -775,6 +785,21 @@ body{
   padding:calc(var(--u)*.1) calc(var(--u)*.5);white-space:nowrap;box-shadow:0 1px 0 rgba(0,0,0,.2)}
 .mpet.hungry .mpet-ic{animation:hop .8s ease-in-out infinite;filter:drop-shadow(0 0 calc(var(--u)*.8) rgba(255,216,77,.95))}
 .mpet.hungry .mpet-tag{background:#fff1b5;color:#8a5a10}
+.mpet.need .mpet-ic{animation:hop .9s ease-in-out infinite;filter:drop-shadow(0 0 calc(var(--u)*.8) rgba(255,216,77,.95))}
+.mpet.need .mpet-tag{background:#fff1b5;color:#8a5a10}
+.pet-chip{padding:7px 12px;font-size:12.5px;font-weight:900;min-height:36px;display:flex;align-items:center;border:0;font-family:inherit}
+.pet-chip.need{background:#fff1b5;color:#8a5a10}
+.pet-banner{display:flex;align-items:center;gap:8px;background:#fff3c8;border-radius:16px;padding:8px 10px;margin-bottom:10px}
+.pet-banner-ic{font-size:30px;line-height:1;flex:none;display:flex;align-items:center;justify-content:center;min-width:38px}
+.pet-banner-ic .art{height:34px;width:auto}
+.pet-banner-txt{flex:1;min-width:0;text-align:left}
+.pet-banner-txt b{display:block;font-size:14px;color:#4a3a20}
+.pet-banner-txt small{display:block;font-size:12px;font-weight:800;color:#8a7c62;line-height:1.3}
+.pet-banner-btn{min-height:40px;padding:8px 12px;font-size:13px}
+.recipe.pet-pick.on{background:#fff1b5;box-shadow:inset 0 0 0 2px #ffd75e, 0 3px 0 #e2b93f}
+.recipe.pet-pick{align-items:flex-start}
+.recipe.pet-pick .rem{margin-top:2px}
+.pet-perks{font-size:11px;line-height:1.55;font-weight:800;color:#6b5b3e}
 /* полоса «все цеха» при открытии одного цеха */
 .ws-bar{display:none;margin-bottom:10px}
 .ws-bar.on{display:block}
@@ -880,29 +905,30 @@ button.chip{border:0;font-family:inherit}
 .menu{position:fixed;inset:0;z-index:65;display:flex;align-items:center;justify-content:center;padding:16px;
   background:linear-gradient(180deg,#bfe6ff 0%,#e8f7c8 55%,#ffe9a8 100%);overflow-y:auto}
 .menu.hidden{display:none}
-.menu-card{width:100%;max-width:380px;background:#fffdf6;border-radius:26px;padding:16px 14px 14px;text-align:center;
+.menu-card{width:100%;max-width:380px;background:#fffdf6;border-radius:26px;padding:16px 14px 14px;text-align:center;position:relative;
   box-shadow:0 10px 0 rgba(0,0,0,.18);animation:pop .25s ease;margin:auto}
+.menu-top{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.menu-icon-btn{width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 0 #e6dcc2;font-size:19px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit}
+.menu-icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e6dcc2}
 .menu-logo{font-size:50px;line-height:1}
 .menu-title{margin:2px 0 0;font-size:26px;color:#3f5a1e}
-.menu-sub{font-size:12px;font-weight:800;color:#8a7c62;margin-bottom:10px}
-.menu-profile{display:flex;align-items:center;gap:10px;background:#fff7dc;border-radius:18px;padding:8px 10px;margin-bottom:10px;text-align:left}
-.menu-av{position:relative;border:0;background:none;padding:0;margin:0;cursor:pointer;flex:none;line-height:1}
-.menu-av .ava{width:52px;height:52px;font-size:24px}
-.menu-av-edit{position:absolute;right:-4px;bottom:-4px;font-size:12px;background:#fff;border-radius:50%;width:20px;height:20px;
-  display:flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.25);font-style:normal}
+.menu-sub{font-size:13px;font-weight:800;color:#8a7c62;margin-bottom:10px}
+.menu-profile{display:flex;align-items:center;gap:12px;width:100%;border:0;background:#fff7dc;border-radius:18px;padding:10px 12px;margin-bottom:10px;text-align:left;cursor:pointer;font-family:inherit}
+.menu-profile:active{transform:translateY(1px)}
+.menu-profile .ava{width:52px;height:52px;font-size:24px}
+.menu-who-arrow{font-style:normal;font-size:24px;font-weight:900;color:#b9a46f;flex:none;line-height:1}
 .menu-who{min-width:0;flex:1}
-.menu-who-name{font-weight:900;font-size:15px;color:#4a3a20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.menu-who-sub{font-size:11.5px;font-weight:800;color:#8a7c62;margin-top:2px}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.menu-btn{border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #e6dcc2;padding:10px 6px;font-family:inherit;
-  font-weight:900;font-size:12.5px;color:#4a3a20;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.menu-btn b{font-size:17px}
+.menu-who-name{font-weight:900;font-size:16.5px;color:#4a3a20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-who-sub{font-size:12.5px;font-weight:800;color:#8a7c62;margin-top:3px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.menu-btn{border:0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #e6dcc2;padding:12px 6px;min-height:56px;font-family:inherit;
+  font-weight:900;font-size:14px;color:#4a3a20;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.menu-btn b{font-size:20px}
 .menu-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #e6dcc2}
-.menu-name{background:#fff7dc;border-radius:18px;padding:8px 10px;text-align:left}
-.menu-name-lbl{font-size:11px;font-weight:900;color:#8a7c62;margin-bottom:4px}
-.menu-input{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:9px 10px;font-family:inherit;
-  font-weight:900;font-size:15px;color:#4a3a20;background:#fff;box-shadow:inset 0 0 0 2px #f0e2b8;outline:none}
-.menu-name-hint{font-size:10.5px;font-weight:700;color:#a3957a;margin-top:5px;line-height:1.3}
+.menu-input{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:11px 12px;font-family:inherit;
+  font-weight:900;font-size:16px;color:#4a3a20;background:#fff;box-shadow:inset 0 0 0 2px #f0e2b8;outline:none}
+.menu-name-hint{font-size:12.5px;font-weight:700;color:#a3957a;margin-top:6px;line-height:1.4}
 /* ===== аватар и рейтинг ===== */
 .ava{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;flex:none;
   background:linear-gradient(180deg,#ffe08a,#f7c14b);overflow:hidden;color:#5a3a10;font-size:18px;line-height:1;
@@ -910,15 +936,16 @@ button.chip{border:0;font-family:inherit}
 .ava img{width:100%;height:100%;object-fit:cover;display:block}
 .ava b{font-weight:900}
 .rate-list{display:flex;flex-direction:column;gap:6px}
-.rate-row{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 8px;box-shadow:0 2px 0 #e6dcc2}
+.rate-row{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 2px 0 #e6dcc2}
 .rate-row.me{background:#fff3c8;box-shadow:0 2px 0 #e2b93f, inset 0 0 0 2px #ffd75e}
-.rate-rank{width:26px;text-align:center;font-weight:900;font-size:12px;color:#8a7c62;flex:none}
+.rate-rank{width:28px;text-align:center;font-weight:900;font-size:13px;color:#8a7c62;flex:none}
 .rate-rank.r1,.rate-rank.r2,.rate-rank.r3{font-size:17px}
-.rate-name{flex:1;min-width:0;font-weight:900;font-size:12.5px;color:#4a3a20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rate-name i{font-style:normal;font-size:10px;color:#a06a00;background:#ffe08a;border-radius:999px;padding:1px 5px;margin-left:3px}
-.rate-vals{text-align:right;flex:none;line-height:1.15}
-.rate-vals b{display:block;font-size:11.5px;font-weight:900;color:#4a5a1e}
-.rate-vals small{font-size:10px;font-weight:800;color:#8a7c62}
+.rate-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rate-name{font-weight:900;font-size:13.5px;color:#4a3a20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rate-name i{font-style:normal;font-size:11px;color:#a06a00;background:#ffe08a;border-radius:999px;padding:1px 5px;margin-left:3px}
+.rate-vals{display:flex;gap:8px;align-items:baseline;line-height:1.2;text-align:left}
+.rate-vals b{font-size:12.5px;font-weight:900;color:#4a5a1e}
+.rate-vals small{font-size:11.5px;font-weight:800;color:#8a7c62}
 .rate-dots{text-align:center;font-weight:900;color:#a3957a}
 .rate-note{font-size:11px;font-weight:700;color:#8a7c62;text-align:center;margin:8px 0 10px;line-height:1.35}
 /* ===== питомец-спрайт ===== */
@@ -1001,7 +1028,39 @@ button.chip{border:0;font-family:inherit}
   background:linear-gradient(180deg,#8be05a,#57b52c);color:#1d4b00;box-shadow:0 2px 0 #3d8a1c;cursor:pointer}
 #tutCard{pointer-events:none;max-height:23vh;overflow:hidden} #tutCard *{pointer-events:none}
 #mapStage:has(#tutCard:not([style*="none"])) #mapBoxWrap{top:var(--tutorial-end,0px)}
-#fmBadge{position:fixed;right:8px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:155;background:#ffecab;border-radius:24px;padding:6px 10px;border:1px solid #bf975e}#fmDialog{width:min(94vw,460px);max-height:85dvh;overflow:auto;border:0;border-radius:16px;background:#fffaf0;color:#422f1b;padding:14px}#fmDialog::backdrop{background:#31201566}#fmDialog header,.fmRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#fmClose{margin-left:auto}#fmDialog button,.fmFriend{padding:6px 9px;border:1px solid #ddcea8;background:#fff3c8;color:#493b23;border-radius:10px;cursor:pointer}.fmFriend{font-size:10px}.fmRow{padding:6px 0}.fmRow strong{width:100%}#fmNote{color:#7a4210;font-size:13px}.fmLog{height:min(35vh,270px);overflow:auto}.fmMessage{margin:6px 20% 6px 0;background:#ebf1db;padding:8px;border-radius:10px;overflow-wrap:anywhere;white-space:pre-wrap}.fmMine{margin:6px 0 6px 20%;background:#ffebbb}.fmMessage small{display:block;font-size:10px}.fmMessage img{width:72px}.fmRow img{width:32px}#fmBody textarea{box-sizing:border-box;width:100%;margin:8px 0}#fmDialog [hidden],#fmBadge[hidden]{display:none!important}
+#fmBadge{position:fixed;right:10px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:155;background:#ffecab;border-radius:24px;padding:8px 12px;border:0;box-shadow:0 3px 0 #d9b35f;font-family:inherit;font-weight:900;font-size:13.5px;color:#4a3a20;cursor:pointer}
+#fmDialog{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0 auto;width:100%;max-width:520px;max-height:82vh;overflow-y:auto;border:0;border-radius:24px 24px 0 0;background:#fffdf6;color:#4a3a20;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.18)}
+#fmDialog[open]{display:block;animation:slideup .24s ease}
+#fmDialog::backdrop{background:rgba(20,12,0,.5)}
+.fm-head{display:flex;align-items:center;gap:8px;margin:2px 2px 12px}
+.fm-head strong{flex:1;min-width:0;font-size:17.5px;font-weight:900;color:#3f7a12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fmClose{width:40px;height:40px;border-radius:50%;border:0;background:#efe8d6;color:#7a6e58;font-size:18px;font-weight:900;cursor:pointer;font-family:inherit;flex:none}
+#fmBack{padding:0 10px;min-height:40px;border:0;border-radius:12px;background:#ffe9a8;color:#6b4a00;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer;flex:none}
+.fm-sec{font-size:13px;font-weight:900;color:#8a7c62;margin:14px 2px 6px}
+.fmEmpty{font-size:13.5px;font-weight:800;color:#8a7c62;margin:8px 2px;line-height:1.45}
+.fr-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:10px;margin-bottom:8px;box-shadow:0 2px 0 #e6dcc2}
+.fr-row .ava{width:40px;height:40px;font-size:20px}
+.fr-who{flex:1;min-width:0}
+.fr-who strong{display:block;font-size:14.5px;color:#4a3a20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-who small{display:block;font-size:12px;font-weight:800;color:#8a7c62;margin-top:2px}
+.fr-actions{flex:1 0 100%;display:flex;gap:6px;flex-wrap:wrap}
+.fmBtn{min-height:40px;padding:8px 12px;border:1px solid #ddcea8;border-radius:12px;background:#fff3c8;color:#493b23;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.fmBtn:active{transform:translateY(1px)}
+.fmBtn.main{border:0;background:linear-gradient(180deg,#8be05a,#57b52c);color:#1d4b00;box-shadow:0 3px 0 #3d8a1c}
+.fmBtn.small{min-height:36px;padding:6px 10px;font-size:12.5px;background:#f4ecd7;border-color:#e4d7b7;color:#7a6a4c}
+.fmBtn.emoji{min-width:46px;min-height:46px;padding:4px 8px;font-size:22px;line-height:1}
+#fmNote{color:#7a4210;font-size:13.5px;font-weight:800}
+.fmLog{height:min(35vh,270px);overflow:auto;margin:8px 0;padding:4px 2px}
+.fmMessage{margin:6px 20% 6px 0;background:#ebf1db;padding:8px 10px;border-radius:12px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px;line-height:1.35;color:#3b3421}
+.fmMine{margin:6px 0 6px 20%;background:#ffebbb}
+.fmMessage small{display:block;font-size:11px;color:#8a7c62;margin-bottom:2px}
+.fmMessage img{width:72px;height:72px;display:block}
+.fmRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px 0}
+.fmFriend{flex:none;min-height:40px;padding:8px 10px;border-radius:12px;border:1px solid #ddcea8;background:#fff3c8;color:#493b23;font-family:inherit;font-weight:800;font-size:12.5px;cursor:pointer}
+.fmFriend.main{border:0;background:linear-gradient(180deg,#8be05a,#57b52c);color:#1d4b00;box-shadow:0 3px 0 #3d8a1c}
+.fmFriend.sent{display:inline-flex;align-items:center;background:#f4ecd7;border-color:#e4d7b7;color:#7a6a4c;cursor:default}
+#fmBody textarea{box-sizing:border-box;width:100%;min-height:64px;margin:8px 0 4px;padding:10px 12px;border:2px solid #f0e2b8;border-radius:14px;background:#fff;font-family:inherit;font-weight:700;font-size:16px;color:#4a3a20;resize:vertical}
+#fmDialog [hidden],#fmBadge[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1080,7 +1139,7 @@ button.chip{border:0;font-family:inherit}
           <button class="dock-btn" id="bookBtn" data-place="book" type="button"><span class="dock-ic" data-art="book"></span><span>Инфо</span></button>
           <button class="dock-btn" id="decorBtn" type="button"><span class="dock-ic" data-art="decor_stall"></span><span>Декор</span></button>
         </div>
-        <div class="map-extra"><button class="chip" id="collectAllChip" type="button">🧺 Собрать всё</button></div>
+        <div class="map-extra"><button class="chip pet-chip" id="petChip" type="button">🐾 Завести питомца</button><button class="chip" id="collectAllChip" type="button">🧺 Собрать всё</button></div>
         <div class="map-hint">👆 Тащи карту пальцем · щипок или двойной тап — приблизить</div>
       </div>
     </div>
@@ -1152,28 +1211,26 @@ button.chip{border:0;font-family:inherit}
   <div class="sheet" id="sheet"></div>
 </div>
 
-<button id="fmBadge" type="button" hidden></button><dialog id="fmDialog" aria-labelledby="fmTitle"><header><button id="fmBack" hidden>← Почта</button><strong id="fmTitle"></strong><button id="fmClose" aria-label="Закрыть">✕</button></header><div id="fmNote" role="status"></div><div id="fmBody"></div></dialog>
+<button id="fmBadge" type="button" hidden></button><dialog id="fmDialog" aria-labelledby="fmTitle"><header class="fm-head"><button id="fmBack" type="button" hidden>← Друзья</button><strong id="fmTitle">💌 Друзья</strong><button id="fmClose" type="button" aria-label="Закрыть">✕</button></header><div id="fmNote" role="status"></div><div id="fmBody"></div></dialog>
 <div id="toast" class="toast"></div>
 <div id="updBar" class="upd-bar hidden"><span>🌱 Вышло обновление Fun Farm</span><button id="updBtn" type="button">Обновить</button></div>
 
 <div id="menu" class="menu hidden">
   <div class="menu-card">
+    <div class="menu-top">
+      <button class="menu-icon-btn" id="menuRules" type="button" aria-label="Как играть" title="Как играть">❓</button>
+      <button class="menu-icon-btn" id="menuSettings" type="button" aria-label="Настройки" title="Настройки">⚙️</button>
+    </div>
     <div class="menu-logo">🌻</div>
     <h1 class="menu-title">Fun Farm</h1>
     <div class="menu-sub">Уютная ферма на одном экране</div>
-    <div class="menu-profile" id="menuProfile"></div>
+    <button class="menu-profile" id="menuProfile" type="button" aria-label="Открыть профиль: имя и аватар"></button>
     <button class="btn green big" id="menuPlay" type="button">▶️ Продолжить игру</button>
     <div class="menu-grid">
-      <button class="menu-btn" id="fmMenu" type="button"><b>💌</b><span>Почта</span></button>
+      <button class="menu-btn" id="fmMenu" type="button"><b>💌</b><span>Друзья</span></button>
       <button class="menu-btn" id="menuRating" type="button"><b>🏆</b><span>Рейтинг</span></button>
       <button class="menu-btn" id="menuStats" type="button"><b>📊</b><span>Статистика</span></button>
-      <button class="menu-btn" id="menuSettings" type="button"><b>⚙️</b><span>Настройки</span></button>
-      <button class="menu-btn" id="menuRules" type="button"><b>📖</b><span>Как играть</span></button>
-    </div>
-    <div class="menu-name">
-      <div class="menu-name-lbl">👤 Имя в рейтинге</div>
-      <input id="menuName" class="menu-input" type="text" maxlength="16" placeholder="Твоё имя" autocomplete="off" spellcheck="false">
-      <div class="menu-name-hint">Нажми на аватар выше, чтобы загрузить своё фото. Имя и аватар видны в рейтинге игроков.</div>
+      <button class="menu-btn" id="menuTasks" type="button"><b>🎯</b><span>Миссии</span></button>
     </div>
     <input id="menuAvatarFile" type="file" accept="image/*" hidden>
   </div>
@@ -1529,8 +1586,11 @@ var SAVE_KEY = 'ferma_save_v3';
 var OLD_KEYS = ['ferma_save_v2', 'ferma_save_v1'];
 var PET_MS = 15 * 60 * 1000;
 var PET_TIERS = [
-  { cost:60,  min:15, xp:10, emoji:'🍖', label:'Покормить' },
-  { cost:150, min:30, xp:20, emoji:'🍗', label:'Накормить сытно' }
+  { cost:60,    min:15,  xp:10, emoji:'🍖', label:'Перекус',           unlock:1  },
+  { cost:150,   min:30,  xp:20, emoji:'🍗', label:'Сытный обед',        unlock:1  },
+  { cost:600,   min:60,  xp:35, emoji:'🥩', label:'Праздничный пир',    unlock:5  },
+  { cost:2500,  min:120, xp:55, emoji:'🍰', label:'Королевский пир',    unlock:9  },
+  { cost:10000, min:240, xp:80, emoji:'👑', label:'Царский пир',        unlock:13 }
 ];
 var TRUCK_LIFE = 600;
 /* ==== экономика и новые механики ==== */
@@ -2129,22 +2189,65 @@ function petUntil(){
   if(typeof S.pet.until === 'number') return S.pet.until;
   return (S.pet.fed || 0) + PET_MS;
 }
+var PET_KINDS = {
+  dog: { key:'dog', emoji:'🐕', name:'Пёс Шарик', short:'Шарик', title:'Помощник', durMult:1.25, xpMult:1, saleBonus:0, gift:0.45,
+    perks:[
+      'Сытость +25% дольше: любая порция действует на четверть дольше',
+      'При кормлении иногда приносит подарок монетами 🎁',
+      'С ' + HELPER_UNLOCK + ' ур. — помощник: сам собирает созревшее каждые ' + Math.round(HELPER_MS / 60000) + ' мин'
+    ] },
+  cat: { key:'cat', emoji:'🐈', name:'Кот Мурзик', short:'Мурзик', title:'Удачливый', durMult:1, xpMult:1.5, saleBonus:0.10, gift:0,
+    perks:[
+      'Бонус опыта от корма в 1.5 раза больше',
+      'Пока сыт — продажа урожая и товаров +10%',
+      'Сам урожай не собирает — автосбор есть только у пса'
+    ] }
+};
+function petKind(kind){
+  if(!kind) kind = (S.pet && S.pet.kind) || 'dog';
+  return PET_KINDS[kind] || PET_KINDS.dog;
+}
 function petActive(){ return !!(S.pet && petUntil() > Date.now()); }
-function petXpPct(){ return petActive() ? (S.pet.xp || 10) : 0; }
-function petEmoji(){ return S.pet ? (S.pet.kind === 'dog' ? '🐕' : '🐈') : '🐾'; }
+function petXpBase(){ return S.pet ? (S.pet.xp || 10) : 0; }
+function petXpPct(){ return petActive() ? Math.round(petXpBase() * petKind().xpMult) : 0; }
+function petSalePct(){ return petActive() ? Math.round(petKind().saleBonus * 100) : 0; }
+function petSaleMult(){ return 1 + petSalePct() / 100; }
+function petEmoji(){ return S.pet ? petKind().emoji : '🐾'; }
 var PET_ART = { dog:'helper_dog', cat:'pet_cat' };
 function petArtImg(kind){ var a = PET_ART[kind]; return (a && ART[a]) ? artImg(a) : ''; }
-function petShort(){ return S.pet ? (S.pet.kind === 'dog' ? 'Шарик' : 'Мурзик') : ''; }
-function petFull(){ return S.pet ? (S.pet.kind === 'dog' ? 'Пёс Шарик' : 'Кот Мурзик') : 'Питомец'; }
+function petShort(){ return S.pet ? petKind().short : ''; }
+function petFull(){ return S.pet ? petKind().name : 'Питомец'; }
 function doghousePlaced(){ return S.decor.indexOf('dog') !== -1 && !!(S.decorPos && S.decorPos.dog); }
 function petOnMap(){ return !!(S.pet && doghousePlaced()); }
 
 /* Питомец стоит на карте рядом с будкой — тап по нему открывает кормление */
 var petBtnEl = null;
+function petEmojiKind(){ return S.pet && S.pet.kind === 'cat' ? '🐱' : '🐶'; }
+function renderPetChip(){
+  var c = document.getElementById('petChip');
+  if(!c) return;
+  var txt, cls = 'chip pet-chip';
+  if(S.pet){
+    if(petActive()){
+      txt = petEmojiKind() + ' ' + petShort() + ' · +' + petXpPct() + '% ещё ' + fmtTime(Math.max(0, petUntil() - Date.now()) / 1000);
+    } else {
+      txt = petEmojiKind() + ' ' + petShort() + ' · покормить';
+      cls += ' need';
+    }
+  } else {
+    txt = '🐾 Завести питомца';
+    if(doghousePlaced()) cls += ' need';
+  }
+  if(c.textContent !== txt) c.textContent = txt;
+  if(c.className !== cls) c.className = cls;
+  var aria = S.pet ? (petFull() + (petActive() ? ' — сыт' : ' — проголодался')) : 'Завести питомца';
+  if(c.getAttribute('aria-label') !== aria) c.setAttribute('aria-label', aria);
+}
 function renderPet(){
   var wrap = document.getElementById('ovPet');
   if(!wrap) return;
-  if(!petOnMap()){
+  renderPetChip();
+  if(!doghousePlaced()){
     if(petBtnEl || wrap.innerHTML){ petBtnEl = null; wrap.innerHTML = ''; }
     return;
   }
@@ -2159,17 +2262,24 @@ function renderPet(){
   var lx = px.toFixed(1) + '%', ty = py.toFixed(1) + '%';
   if(petBtnEl.style.left !== lx) petBtnEl.style.left = lx;
   if(petBtnEl.style.top !== ty) petBtnEl.style.top = ty;
+  var ic = petBtnEl.querySelector('.mpet-ic'), tag = petBtnEl.querySelector('.mpet-tag');
+  if(!S.pet){
+    if(petBtnEl.className !== 'mpet need') petBtnEl.className = 'mpet need';
+    if(ic.dataset.pkind !== 'none'){ ic.dataset.pkind = 'none'; ic.textContent = '🐾'; }
+    if(tag.textContent !== 'Завести питомца') tag.textContent = 'Завести питомца';
+    if(petBtnEl.getAttribute('aria-label') !== 'Завести питомца') petBtnEl.setAttribute('aria-label', 'Завести питомца');
+    return;
+  }
   var active = petActive();
   var cls = 'mpet ' + (active ? 'fed' : 'hungry');
   if(petBtnEl.className !== cls) petBtnEl.className = cls;
-  var ic = petBtnEl.querySelector('.mpet-ic'), tag = petBtnEl.querySelector('.mpet-tag');
   var pkind = (S.pet.kind || 'dog') + '';
   if(ic.dataset.pkind !== pkind){
     ic.dataset.pkind = pkind;
     var pimg = petArtImg(S.pet.kind);
     if(pimg) ic.innerHTML = pimg; else ic.textContent = petEmoji();
   }
-  var txt = active ? ('+' + (S.pet.xp || 10) + '% XP · ' + fmtTime(Math.max(0, petUntil() - Date.now()) / 1000)) : '🍖 покорми';
+  var txt = active ? ('+' + petXpPct() + '% XP · ' + fmtTime(Math.max(0, petUntil() - Date.now()) / 1000)) : '🍖 покорми';
   if(tag.textContent !== txt) tag.textContent = txt;
   var aria = petFull() + (active ? ' — сыт' : ' — проголодался');
   if(petBtnEl.getAttribute('aria-label') !== aria) petBtnEl.setAttribute('aria-label', aria);
@@ -2179,67 +2289,135 @@ function updateSkyline(){ updatePetChip(); }
 
 function petFeedPlan(t){
   var now = Date.now(), active = petActive();
-  var curUntil = active ? petUntil() : 0, curXp = active ? (S.pet.xp || 10) : 0;
-  var until = Math.max(curUntil, now + t.min * 60000);
+  var k = petKind();
+  var curUntil = active ? petUntil() : 0, curXp = active ? petXpBase() : 0;
+  var durMin = Math.round(t.min * k.durMult);
+  var until = Math.max(curUntil, now + durMin * 60000);
   var xp = Math.max(curXp, t.xp);
-  return { until: until, xp: xp, gain: (until > curUntil + 1000) || (xp > curXp) };
+  return { until: until, xp: xp, durMin: durMin, gain: (until > curUntil + 1000) || (xp > curXp) };
+}
+function petBannerHtml(){
+  var html = '<div class="pet-banner">';
+  if(S.pet){
+    var active = petActive();
+    html += '<span class="pet-banner-ic">' + (petArtImg(S.pet.kind) || petEmoji()) + '</span>' +
+      '<span class="pet-banner-txt"><b>' + petFull() + '</b><small>' + (active
+        ? ('Сыт ещё ' + fmtTime(Math.max(0, petUntil() - Date.now()) / 1000) + ' · +' + petXpPct() + '% опыта' + (petSalePct() ? ' · +' + petSalePct() + '% к продаже' : ''))
+        : 'Проголодался — покорми') + '</small></span>' +
+      '<button class="btn green pet-banner-btn" id="petBannerBtn" type="button">' + (active ? '🐾 Питомец' : '🍖 Покормить') + '</button>';
+  } else if(doghousePlaced()){
+    html += '<span class="pet-banner-ic">🐾</span><span class="pet-banner-txt"><b>Будка готова!</b><small>Заведи друга: пёс — помощник, кот — удачливый</small></span>' +
+      '<button class="btn green pet-banner-btn" id="petBannerBtn" type="button">🐾 Завести</button>';
+  } else {
+    html += '<span class="pet-banner-ic">🐾</span><span class="pet-banner-txt"><b>Питомец</b><small>Живёт в будке — она в разделе «Разное» ниже</small></span>' +
+      '<button class="btn pet-banner-btn" id="petBannerBtn" type="button">Как завести?</button>';
+  }
+  return html + '</div>';
+}
+function petPickCard(kind){
+  var k = PET_KINDS[kind];
+  var on = !!(S.pet && S.pet.kind === kind);
+  return '<button class="recipe pet-pick' + (on ? ' on' : '') + '" data-pet="' + kind + '" type="button">' +
+    '<span class="rem">' + (petArtImg(kind) || k.emoji) + '</span>' +
+    '<span class="rinfo"><span class="rname">' + k.name + ' · ' + k.title + (on ? ' · ✅ сейчас' : '') + '</span>' +
+    '<span class="rmeta pet-perks">' + k.perks.map(function(p){ return '• ' + p; }).join('<br>') + '</span></span></button>';
+}
+function openPetPicker(){
+  var html = '<div class="sheet-head"><h3>🐾 ' + (S.pet ? 'Сменить питомца' : 'Выбери питомца') + '</h3><button class="sheet-close" id="sheetClose" type="button" aria-label="Закрыть">✕</button></div>' +
+    '<div class="sheet-text">' + (S.pet
+      ? 'Питомцы разные по характеру. Менять можно в любой момент: сытость сохранится, а способности станут как у нового питомца.'
+      : 'Питомец живёт в будке во дворике. <b>Пёс Шарик</b> — помощник по хозяйству, <b>кот Мурзик</b> — удачливый: больше опыта и выгоднее продажа. Менять можно в любой момент.') + '</div>' +
+    '<div class="recipe-list">' + petPickCard('dog') + petPickCard('cat') + '</div>' +
+    (S.pet ? '<button class="btn" id="petPickerBack" type="button" style="width:100%;margin-top:10px">← Назад к питомцу</button>' : '');
+  openSheet(html);
+  $('#sheet').querySelectorAll('.pet-pick').forEach(function(b){
+    b.addEventListener('click', function(){ choosePet(b.dataset.pet); });
+  });
+  var bk = $('#petPickerBack');
+  if(bk) bk.addEventListener('click', openPetSheet);
+  SFX.click();
 }
 function openPetSheet(){
   var html = '<div class="sheet-head"><h3>🐾 Питомец</h3><button class="sheet-close" id="sheetClose" type="button" aria-label="Закрыть">✕</button></div>';
   if(!S.pet){
     if(!doghousePlaced()){
-      html += '<div class="sheet-text">Чтобы завести питомца, купи <b>🏠 Будку для питомца</b> в разделе «Декор» и поставь её во дворик — питомец поселится рядом с ней.</div>' +
-        '<button class="btn green big" id="petGoDecor" type="button">🛒 Открыть декор</button>';
+      var dogC = DECOR_BY_KEY.dog.cost, canBuy = S.coins >= dogC;
+      html += '<div class="sheet-text">Чтобы завести питомца, купи <b>🏠 Будку для питомца</b> и поставь её во дворик — питомец поселится рядом с ней.</div>' +
+        (canBuy
+          ? '<button class="btn green big" id="petBuyDog" type="button">🏠 Купить будку · 🪙 ' + dogC + '</button>'
+          : '<div class="sheet-note">Будка стоит 🪙 ' + dogC + ' — пока не хватает 🪙 ' + Math.ceil(dogC - S.coins) + '</div>') +
+        '<button class="btn" id="petGoDecor" type="button" style="width:100%;margin-top:8px">🛒 Открыть декор</button>';
       openSheet(html);
+      var bd = $('#petBuyDog');
+      if(bd) bd.addEventListener('click', function(){ buyDecor('dog'); });
       $('#petGoDecor').addEventListener('click', function(){ closeSheet(); openDecorSheet(); });
       SFX.click();
       return;
     }
-    html += '<div class="sheet-text">Заведи друга! Сытый питомец даёт <b>+10–20% опыта</b> и иногда приносит подарки 🎁</div>' +
-      '<div class="recipe-list">' +
-      '<button class="recipe" data-pet="dog" type="button"><span class="rem">' + (petArtImg('dog') || '🐕') + '</span><span class="rinfo"><span class="rname">Пёс Шарик</span><span class="rmeta">Верный и весёлый · бесплатно</span></span></button>' +
-      '<button class="recipe" data-pet="cat" type="button"><span class="rem">' + (petArtImg('cat') || '🐈') + '</span><span class="rinfo"><span class="rname">Кот Мурзик</span><span class="rmeta">Усатый и хитрый · бесплатно</span></span></button>' +
-      '</div>';
-    openSheet(html);
-    $('#sheet').querySelectorAll('.recipe').forEach(function(b){
-      b.addEventListener('click', function(){ choosePet(b.dataset.pet); });
-    });
+    openPetPicker();
     return;
   }
   var active = petActive(), left = Math.max(0, petUntil() - Date.now());
-  var curXp = active ? (S.pet.xp || 10) : 0;
+  var k = petKind(), curXp = petXpPct(), salePct = petSalePct(), saleBase = Math.round(k.saleBonus * 100);
+  var lvl = levelOf(S.xp);
   var hNote = '';
-  if(levelOf(S.xp) < HELPER_UNLOCK) hNote = '🔒 Помощник (автосбор) откроется на ' + HELPER_UNLOCK + ' уровне';
-  else if(active) hNote = '🐕 Помощник собирает созревшее каждые ' + Math.round(HELPER_MS / 60000) + ' мин · следующий сбор через ' + fmtTime(helperLeftSec());
-  else hNote = '🐕 Помощник голодает — покорми питомца, и он снова начнёт собирать урожай';
+  if(k.key === 'dog'){
+    hNote = '🐕 Шарик: сытость +25% дольше, при кормлении иногда дарит подарок 🎁';
+    if(lvl < HELPER_UNLOCK) hNote += '<br>🔒 Помощник (автосбор) откроется на ' + HELPER_UNLOCK + ' уровне';
+    else if(active) hNote += '<br>🐕 Помощник собирает созревшее каждые ' + Math.round(HELPER_MS / 60000) + ' мин · следующий сбор через ' + fmtTime(helperLeftSec());
+    else hNote += '<br>🐕 Помощник голодает — покорми питомца, и он снова начнёт собирать урожай';
+  } else {
+    hNote = '🐈 Мурзик: бонус опыта от корма в 1.5 раза больше' + (active ? (' — сейчас +' + curXp + '% вместо +' + petXpBase() + '%') : '') +
+      '<br>🐈 Пока сыт — продажа урожая и товаров +' + saleBase + '%' + (active ? '' : ' — покорми, чтобы включилось') +
+      '<br>Урожай сам не собирает — автосбор есть только у Шарика 🐕';
+  }
   html += '<div style="text-align:center;padding:4px 0 8px">' +
     '<div class="pet-big">' + (petArtImg(S.pet.kind) || petEmoji()) + '</div>' +
-    '<div style="font-weight:900;font-size:16px;color:#4a3a20;margin-top:4px">' + petFull() + '</div>' +
+    '<div style="font-weight:900;font-size:16px;color:#4a3a20;margin-top:4px">' + petFull() + ' <span style="font-weight:800;font-size:12px;color:#8a7c62">· ' + k.title + '</span></div>' +
     '<div class="sheet-text" style="margin-top:6px">' + (active
-      ? ('Сыт ещё ' + fmtTime(left / 1000) + ' · <b>+' + curXp + '% опыта</b> 🐾')
+      ? ('Сыт ещё ' + fmtTime(left / 1000) + ' · <b>+' + curXp + '% опыта</b>' + (salePct ? (' · <b>+' + salePct + '% к продаже</b>') : '') + ' ' + petEmojiKind())
       : 'Проголодался! Покорми — и он снова будет помогать') + '</div></div>';
   html += '<div class="recipe-list">' + PET_TIERS.map(function(t, i){
+    var lockedLv = lvl < (t.unlock || 1);
     var plan = petFeedPlan(t);
     var poor = S.coins < t.cost;
-    return '<button class="recipe pet-tier' + (plan.gain ? (poor ? ' poor' : '') : ' locked') + '" data-tier="' + i + '" type="button">' +
-      '<span class="rem">' + t.emoji + '</span><span class="rinfo">' +
+    var cls = 'recipe pet-tier' + (lockedLv ? ' locked' : (plan.gain ? (poor ? ' poor' : '') : ' locked'));
+    var meta = lockedLv
+      ? ('🔒 откроется на ' + (t.unlock || 1) + ' уровне · +' + Math.round(t.xp * k.xpMult) + '% опыта')
+      : ('+' + plan.durMin + ' мин · +' + Math.round(t.xp * k.xpMult) + '% опыта' + (plan.gain ? '' : ' · уже сыт'));
+    return '<button class="' + cls + '" data-tier="' + i + '"' + (lockedLv ? ' data-lock="1" data-lvl="' + (t.unlock || 1) + '"' : '') + ' type="button">' +
+      '<span class="rem">' + (lockedLv ? '🔒' : t.emoji) + '</span><span class="rinfo">' +
       '<span class="rname">' + t.label + ' · 🪙 ' + t.cost + '</span>' +
-      '<span class="rmeta">+' + t.min + ' мин · +' + t.xp + '% опыта' + (plan.gain ? '' : ' · уже сыт') + '</span></span></button>';
+      '<span class="rmeta">' + meta + '</span></span></button>';
   }).join('') + '</div>';
   html += '<div class="sheet-note" style="margin-top:8px">' + hNote + '</div>' +
-    '<div class="sheet-note">Питомец стоит у будки во дворике — тапни по нему на карте, чтобы покормить. Иногда он приносит подарок 🎁</div>';
+    '<div class="sheet-note">Чем больше порция — тем дороже, но дольше действует и даёт больше опыта. Новые порции открываются с уровнем.</div>' +
+    '<button class="btn" id="petSwapBtn" type="button" style="width:100%">🔄 Сменить питомца</button>' +
+    '<div class="sheet-note">Питомец стоит у будки во дворике, а ещё его можно покормить кнопкой «' + petEmojiKind() + ' ' + petShort() + '» слева на карте.' + (k.key === 'dog' ? ' Иногда он приносит подарок 🎁' : '') + '</div>';
   openSheet(html);
   $('#sheet').querySelectorAll('.pet-tier').forEach(function(b){
     b.addEventListener('click', function(){
+      if(b.dataset.lock === '1'){ toast('🔒 Откроется на ' + b.dataset.lvl + ' уровне', 1500); SFX.click(); return; }
       if(b.classList.contains('locked')){ toast(petShort() + ' уже сыт 💛', 1300); SFX.click(); return; }
       feedPet(Number(b.dataset.tier));
     });
   });
+  var sw = $('#petSwapBtn');
+  if(sw) sw.addEventListener('click', openPetPicker);
   SFX.click();
 }
 function choosePet(kind){
-  if(S.pet) return;
+  if(!PET_ART[kind]) return;
   if(!doghousePlaced()){ toast('Сначала купи и поставь будку в «Декоре» 🏠', 1700); SFX.err(); return; }
+  if(S.pet){
+    if(S.pet.kind === kind){ openPetSheet(); return; }
+    S.pet.kind = kind;
+    SFX.buy(); vibrate(10);
+    toast('Теперь в будке живёт ' + petFull() + ' ' + petEmoji(), 1900);
+    updatePetChip(); save();
+    openPetSheet();
+    return;
+  }
   S.pet = { kind: kind, until: 0, xp: 10 };
   SFX.buy(); vibrate(10);
   toast(petFull() + ' теперь живёт в будке! ' + petEmoji(), 1900);
@@ -2249,6 +2427,7 @@ function choosePet(kind){
 function feedPet(tierIdx){
   if(!S.pet) return;
   var t = PET_TIERS[tierIdx] || PET_TIERS[0];
+  if(levelOf(S.xp) < (t.unlock || 1)){ toast('🔒 Эта порция откроется на ' + (t.unlock || 1) + ' уровне', 1500); SFX.err(); return; }
   var plan = petFeedPlan(t);
   if(!plan.gain){ toast(petShort() + ' уже сыт 💛', 1300); SFX.click(); return; }
   if(S.coins < t.cost){ toast('Не хватает монет 🪙'); SFX.err(); return; }
@@ -2256,11 +2435,12 @@ function feedPet(tierIdx){
   S.pet.until = plan.until; S.pet.xp = plan.xp; S.pet.fed = 0;
   SFX.buy(); vibrate(8);
   var leftTxt = fmtTime(Math.max(0, plan.until - Date.now()) / 1000);
-  var msg = petShort() + ' накормлен! +' + plan.xp + '% опыта на ' + leftTxt;
-  if(Math.random() < 0.4){
-    var gift = 20 + Math.floor(Math.random() * 5) * 10;
+  var msg = petShort() + ' накормлен! +' + petXpPct() + '% опыта на ' + leftTxt;
+  var k = petKind();
+  if(k.gift && Math.random() < k.gift){
+    var gift = Math.max(20, Math.round(t.cost * (0.2 + Math.random() * 0.3)));
     addCoins(gift);
-    msg = petShort() + ' принёс подарок +' + gift + ' 🪙 · +' + plan.xp + '% опыта на ' + leftTxt;
+    msg = petShort() + ' принёс подарок +' + gift + ' 🪙 · +' + petXpPct() + '% опыта на ' + leftTxt;
   }
   toast(msg, 2200);
   updateHUD(); updatePetChip(); save();
@@ -2490,7 +2670,7 @@ function guestAct(){
 }
 
 /* ====================== ПОМОЩНИК-ПЁС (АВТОСБОР) ====================== */
-function helperUnlocked(){ return levelOf(S.xp) >= HELPER_UNLOCK && !!S.pet; }
+function helperUnlocked(){ return levelOf(S.xp) >= HELPER_UNLOCK && !!S.pet && S.pet.kind === 'dog'; }
 function helperActive(){ return helperUnlocked() && petActive(); }
 function helperLeftSec(){ return Math.max(0, HELPER_MS - (Date.now() - (S.helperAt || 0))) / 1000; }
 function helperTick(){
@@ -3744,7 +3924,7 @@ function marketMult(key){
 function marketLeft(){ return MARKET_WIN_MS - (Date.now() % MARKET_WIN_MS); }
 function sellPrice(key){
   var base = itemInfo(key).sell;
-  var m = tradeMult() * collectionMult();
+  var m = tradeMult() * collectionMult() * petSaleMult();
   var mk = marketMult(key);
   if(mk) m *= mk;
   return Math.max(1, Math.round(base * m));
@@ -4445,14 +4625,24 @@ function avaHtml(av, name){
 var ratingRemote = [];
 function farmId(id){return ({'33572fc3-62ba-46a5-8868-d9ffaa0ff1d3':'51331355-f94d-49e0-9801-664e779237e4','6a8223f3-68d9-4732-ba15-2178a4ea3d59':'6cfedcb4-0244-48cb-b41e-d7fad4f0983e'})[id] || id;}
 function ratingRows(){var auth=CLOUD.auth||cloudLoadAuth();return ratingRemote.map(p=>({peer:p.farm_id,me:!!auth&&farmId(auth.uid)===p.farm_id,n:p.name,av:p.avatar,xp:p.xp,coins:p.coins,place:Number(p.place)}));}
+function friendState(peer){ var m = window.ffFriendMap || {}; return m[peer] || ''; }
+function friendBtn(r){
+  if(r.me || !r.peer) return '';
+  var st = friendState(r.peer);
+  if(st === 'friends') return '<button type="button" class="fmFriend main" data-mail-peer="' + escHtml(r.peer) + '" data-mail-act="chat">💬 Написать</button>';
+  if(st === 'sent') return '<span class="fmFriend sent">⏳ Заявка отправлена</span>';
+  if(st === 'incoming') return '<button type="button" class="fmFriend main" data-mail-peer="' + escHtml(r.peer) + '" data-mail-act="accept">✅ Принять</button>';
+  if(st === 'blocked') return '';
+  return '<button type="button" class="fmFriend" data-mail-peer="' + escHtml(r.peer) + '" data-mail-act="add">➕ В друзья</button>';
+}
 function rateRow(r, rank){
   var medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank);
   return '<div class="rate-row' + (r.me ? ' me' : '') + '">' +
     '<span class="rate-rank r' + (rank <= 3 ? rank : '') + '">' + medal + '</span>' +
     avaHtml(r.av, r.n) +
-    '<span class="rate-name">' + escHtml(r.n) + (r.me ? ' <i>ты</i>' : '') + '</span>' +
-    '<span class="rate-vals"><b>✨ ' + fmtNum(r.xp) + '</b><small>🪙 ' + fmtNum(r.coins) + '</small></span>' +
-    (!r.me&&r.peer?'<button type="button" class="fmFriend" data-mail-peer="'+escHtml(r.peer)+'">В друзья</button>':'')+
+    '<div class="rate-who"><span class="rate-name">' + escHtml(r.n) + (r.me ? ' <i>ты</i>' : '') + '</span>' +
+    '<span class="rate-vals"><b>✨ ' + fmtNum(r.xp) + '</b><small>🪙 ' + fmtNum(r.coins) + '</small></span></div>' +
+    friendBtn(r) +
   '</div>';
 }
 function ratingHtml(limit){
@@ -4535,7 +4725,7 @@ function cloudPush(){
       h['Prefer'] = 'resolution=merge-duplicates,return=minimal';
       fetch(CLOUD.url + '/rest/v1/' + encodeURIComponent(CLOUD.table) + '?on_conflict=user_id', {
         method:'POST', headers: h, body: JSON.stringify(body)
-      }).then(function(r){ if(r.ok){ CLOUD.lastXp=xp;CLOUD.goodName=body.name;cloudPull(); }else {r.json().then(function(err){if(err.code!=='23P01'&&err.code!=='23505')return; if(playerName()===body.name){S.profile.name=CLOUD.goodName&&CLOUD.goodName!==body.name?CLOUD.goodName:'Фермер';save();renderMenu();toast('Этот ник занят. Выбери другое имя',3000);CLOUD.lastXp=-1;cloudPush();}}).catch(function(){});} }).catch(function(){});
+      }).then(function(r){ if(r.ok){ CLOUD.lastXp=xp;CLOUD.goodName=body.name;cloudPull(); }else {r.json().then(function(err){if(err.code!=='23P01'&&err.code!=='23505')return; if(playerName()===body.name){S.profile.name=CLOUD.goodName&&CLOUD.goodName!==body.name?CLOUD.goodName:'Фермер';save();renderMenu();syncProfileSheet();toast('Этот ник занят. Выбери другое имя',3000);CLOUD.lastXp=-1;cloudPush();}}).catch(function(){});} }).catch(function(){});
     });
   });
 }
@@ -4568,7 +4758,7 @@ function openRatingSheet(){
   var r = ratingHtml(20);
   openSheet('<div class="sheet-head"><h3>🏆 Рейтинг игроков</h3><button class="sheet-close" id="sheetClose" type="button" aria-label="Закрыть">✕</button></div>' +
     '<div id="ffRatingBody">'+ratingNoteHtml(r)+r.html+'</div>' +
-    '<div class="sheet-note">Имя и аватар можно поменять в главном меню 🏠</div>');
+    '<div class="sheet-note">Имя и аватар можно поменять в профиле 👤</div>');
   cloudSync();
   SFX.click();
 }
@@ -4583,17 +4773,54 @@ var gameStarted = false, introMode = 'start';
 function renderMenu(){
   var prof = document.getElementById('menuProfile');
   if(prof){
-    prof.innerHTML = '<button class="menu-av" id="menuAvatarBtn" type="button" aria-label="Загрузить аватар">' +
-        avaHtml(playerAvatar(), playerName()) + '<i class="menu-av-edit">📷</i></button>' +
+    prof.innerHTML = avaHtml(playerAvatar(), playerName()) +
       '<div class="menu-who"><div class="menu-who-name" id="menuWhoName">' + escHtml(playerName()) + '</div>' +
-      '<div class="menu-who-sub">Ур. ' + levelOf(S.xp) + ' · 🪙 ' + fmtNum(S.coins) + ' · ✨ ' + fmtNum(S.xp) + ' XP</div></div>';
-    var av = document.getElementById('menuAvatarBtn');
-    if(av) av.addEventListener('click', function(){ var f = document.getElementById('menuAvatarFile'); if(f) f.click(); });
+      '<div class="menu-who-sub">Ур. ' + levelOf(S.xp) + ' · 🪙 ' + fmtNum(S.coins) + ' · ✨ ' + fmtNum(S.xp) + ' XP</div></div>' +
+      '<i class="menu-who-arrow" aria-hidden="true">›</i>';
   }
-  var inp = document.getElementById('menuName');
-  if(inp && document.activeElement !== inp) inp.value = playerName();
   var play = document.getElementById('menuPlay');
   if(play) play.textContent = S.seenIntro ? '▶️ Продолжить игру' : '🌱 Начать игру';
+}
+function profAvaHtml(){
+  return '<button class="prof-av" id="profAvatarBtn" type="button" aria-label="Заменить фото">' +
+    avaHtml(playerAvatar(), playerName()) + '<i class="menu-av-edit">📷</i></button>';
+}
+function syncProfileSheet(){
+  var inp = document.getElementById('profName');
+  if(inp && document.activeElement !== inp) inp.value = playerName();
+  var host = document.getElementById('profAvatarHost');
+  if(host) host.innerHTML = profAvaHtml();
+  bindProfileAvatar();
+}
+function bindProfileAvatar(){
+  var av = document.getElementById('profAvatarBtn');
+  if(av) av.addEventListener('click', function(){ var f = document.getElementById('menuAvatarFile'); if(f) f.click(); });
+}
+function bindProfileSheet(){
+  bindProfileAvatar();
+  var ni = document.getElementById('profName');
+  if(ni){
+    ni.addEventListener('input', function(){
+      var v = ni.value.replace(/[<>\\n\\r]/g, '').slice(0, 16);
+      S.profile.name = v.trim() ? v : 'Фермер';
+      renderMenu();
+      renderRating();
+    });
+    ni.addEventListener('change', function(){ save(); renderMenu(); cloudTouch(); });
+  }
+  var done = document.getElementById('profDone');
+  if(done) done.addEventListener('click', function(){ save(); renderMenu(); cloudTouch(); closeSheet(); SFX.click(); });
+}
+function openProfileSheet(){
+  openSheet('<div class="sheet-head"><h3>👤 Профиль</h3><button class="sheet-close" id="sheetClose" type="button" aria-label="Закрыть">✕</button></div>' +
+    '<div class="prof-box"><div id="profAvatarHost">' + profAvaHtml() + '</div>' +
+    '<div class="prof-tip">Нажми на аватар, чтобы загрузить фото</div></div>' +
+    '<div class="set-row"><div class="set-label">✏️ Имя в рейтинге</div>' +
+    '<input id="profName" class="menu-input" type="text" maxlength="16" placeholder="Твоё имя" autocomplete="off" spellcheck="false" value="' + escHtml(playerName()) + '">' +
+    '<div class="set-hint">Имя и аватар видны в рейтинге, в друзьях и в переписке. Длина — до 16 символов.</div></div>' +
+    '<button class="btn green big" id="profDone" type="button">Готово</button>');
+  bindProfileSheet();
+  SFX.click();
 }
 function showMenu(){ renderMenu(); var m = document.getElementById('menu'); if(m) m.classList.remove('hidden'); }
 function hideMenu(){ var m = document.getElementById('menu'); if(m) m.classList.add('hidden'); }
@@ -4654,6 +4881,7 @@ function onAvatarFile(ev){
         S.profile.avatar = cv.toDataURL('image/jpeg', 0.82);
       }catch(e){ S.profile.avatar = reader.result; }
       save(); renderMenu(); renderRating(); cloudTouch();
+      if(document.getElementById('profAvatarBtn')) syncProfileSheet();
       toast('Аватар загружен ✅', 1500);
     };
     img.onerror = function(){ toast('Не получилось прочитать картинку 🙃'); };
@@ -4665,6 +4893,8 @@ function onAvatarFile(ev){
 function initMenu(){
   var play = document.getElementById('menuPlay');
   if(play) play.addEventListener('click', onMenuPlay);
+  var pr = document.getElementById('menuProfile');
+  if(pr) pr.addEventListener('click', openProfileSheet);
   var rt = document.getElementById('menuRating');
   if(rt) rt.addEventListener('click', openRatingSheet);
   var st = document.getElementById('menuStats');
@@ -4673,19 +4903,15 @@ function initMenu(){
   if(se) se.addEventListener('click', openSettings);
   var ru = document.getElementById('menuRules');
   if(ru) ru.addEventListener('click', function(){ SFX.click(); openIntro('rules'); });
+  var tk = document.getElementById('menuTasks');
+  if(tk) tk.addEventListener('click', function(){
+    SFX.click();
+    if(!S.seenIntro){ openIntro('start'); return; }
+    startGame();
+    setTimeout(function(){ openPlace('tasks'); }, 120);
+  });
   var af = document.getElementById('menuAvatarFile');
   if(af) af.addEventListener('change', onAvatarFile);
-  var ni = document.getElementById('menuName');
-  if(ni){
-    ni.addEventListener('input', function(){
-      var v = ni.value.replace(/[<>\\n\\r]/g, '').slice(0, 16);
-      S.profile.name = v.trim() ? v : 'Фермер';
-      var who = document.getElementById('menuWhoName');
-      if(who) who.textContent = playerName();
-      renderRating();
-    });
-    ni.addEventListener('change', function(){ save(); renderMenu(); cloudTouch(); });
-  }
 }
 
 function renderTasks(){
@@ -4855,9 +5081,10 @@ function openDecorPlacedSheet(k){
       var act = petActive();
       html += '<div class="sheet-text" style="text-align:center">' +
         '<span class="pet-big" style="font-size:44px">' + (petArtImg(S.pet.kind) || petEmoji()) + '</span><br><b>' + petFull() + '</b><br>' + (act
-        ? ('Сыт ещё ' + fmtTime(Math.max(0, petUntil() - Date.now()) / 1000) + ' · <b>+' + (S.pet.xp || 10) + '% опыта</b>')
+        ? ('Сыт ещё ' + fmtTime(Math.max(0, petUntil() - Date.now()) / 1000) + ' · <b>+' + petXpPct() + '% опыта</b>')
         : 'Проголодался — покорми, и он снова будет помогать') + '</div>' +
-        '<button class="btn green big" id="dogFeedPet" type="button">' + (act ? '🍖 Покормить / продлить' : '🍖 Покормить') + '</button>';
+        '<button class="btn green big" id="dogFeedPet" type="button">' + (act ? '🍖 Покормить / продлить' : '🍖 Покормить') + '</button>' +
+        '<button class="btn" id="dogSwapPet" type="button" style="width:100%;margin-top:8px">🔄 Сменить питомца</button>';
     }
   }
   html += '<div class="btnrow" style="margin-top:8px"><button class="btn green" id="decorMoveBtn" type="button">📍 Переставить</button>' +
@@ -4872,6 +5099,7 @@ function openDecorPlacedSheet(k){
   });
   var gp = $('#dogGetPet'); if(gp) gp.addEventListener('click', openPetSheet);
   var fp = $('#dogFeedPet'); if(fp) fp.addEventListener('click', openPetSheet);
+  var swp = $('#dogSwapPet'); if(swp) swp.addEventListener('click', openPetPicker);
   SFX.click();
 }
 
@@ -4893,6 +5121,7 @@ function openDecorSheet(){
   var season = seasonKey();
   var html = '<div class="sheet-head"><h3>🛒 Украшения дворика</h3><button class="sheet-close" id="sheetClose" type="button" aria-label="Закрыть">✕</button></div>' +
     '<div class="sheet-coins">🪙 Твои монеты: <b>' + Math.floor(S.coins) + '</b> · каждая коллекция даёт +3% к продаже навсегда</div>';
+  html += petBannerHtml();
   COLLECTIONS.forEach(function(C){
     var owned = C.items.filter(function(k){ return S.decor.indexOf(k) !== -1; }).length;
     var done = owned >= C.items.length;
@@ -4911,6 +5140,8 @@ function openDecorSheet(){
   stand.forEach(function(d){ html += decorCell(d, season); });
   html += '</div><div class="sheet-note">Нажми на украшение и укажи место на карте — оно встанет туда, куда ты выберешь 📍<br>Собранные коллекции увеличивают цену продажи 🌿<br>🐾 Будка для питомца: поставь её во дворик — рядом с ней поселится пёс или кот</div>';
   openSheet(html);
+  var pb = $('#petBannerBtn');
+  if(pb) pb.addEventListener('click', openPetSheet);
 
   $('#sheet').querySelectorAll('.dcell').forEach(function(btn){
     btn.addEventListener('click', function(){
@@ -4981,14 +5212,17 @@ function openSettings(){
     html += '<button class="seg-btn' + (S.speed === sp.v ? ' on' : '') + '" data-v="' + sp.v + '" type="button"><span class="sic">' + sp.icon + '</span>' + sp.label + '</button>';
   });
   html += '</div><div class="set-hint">Скорость действует на то, что ты посадишь или запустишь заново.</div></div>';
-  html += '<div class="set-row"><div class="set-label">🏠 Главное меню</div><button class="btn" id="menuBackBtn" type="button">Открыть главное меню</button></div>';
+  var inGame = document.getElementById('menu').classList.contains('hidden');
+  if(inGame) html += '<div class="set-row"><div class="set-label">🏠 Главное меню</div><button class="btn" id="menuBackBtn" type="button">Открыть главное меню</button></div>';
   html += '<div class="set-row"><div class="set-label">💾 Сохранение</div><div class="btnrow">' +
     '<button class="btn" id="exportBtn" type="button">📤 Экспорт</button>' +
     '<button class="btn" id="importBtn" type="button">📥 Импорт</button>' +
-    '<button class="btn" id="rulesBtn" type="button">📖 Правила</button>' +
+    (inGame ? '<button class="btn" id="rulesBtn" type="button">📖 Правила</button>' : '') +
     '</div><div class="set-hint">Код сохранения можно перенести на другое устройство</div></div>';
-  html += '<div class="set-row"><div class="set-label">🧹 Прогресс</div><button class="btn danger" id="resetBtn" type="button">Сбросить прогресс</button></div>';
-  html += '<div class="set-hint" style="text-align:center;margin:2px 0 4px">Fun Farm · версия ' + APP_VERSION + '</div>';
+  html += '<details class="set-danger"><summary>🧹 Сброс прогресса</summary>' +
+    '<div class="set-hint">Начнёт ферму заново: растения, животные, монеты и уровень обнулятся. Отменить это нельзя.</div>' +
+    '<button class="btn danger" id="resetBtn" type="button">Сбросить прогресс</button></details>';
+  html += '<div class="set-hint" style="text-align:center;margin:14px 0 4px">Fun Farm · версия ' + APP_VERSION + '</div>';
   openSheet(html);
   var mb = $('#menuBackBtn');
   if(mb) mb.addEventListener('click', function(){ closeSheet(); closePlace(true); showMenu(); });
@@ -5027,7 +5261,8 @@ function openSettings(){
   });
   $('#exportBtn').addEventListener('click', openExportSheet);
   $('#importBtn').addEventListener('click', openImportSheet);
-  $('#rulesBtn').addEventListener('click', function(){
+  var rulesBtn = $('#rulesBtn');
+  if(rulesBtn) rulesBtn.addEventListener('click', function(){
     closeSheet();
     openIntro('rules');
   });
@@ -5928,7 +6163,7 @@ function hideSplash(){
 }
 
 /* ====================== ОБНОВЛЕНИЯ ====================== */
-var APP_VERSION = '1.0.5';
+var APP_VERSION = '1.0.8';
 function checkUpdate(){
   if(location.protocol !== 'http:' && location.protocol !== 'https:') return;
   fetch('version.json?ts=' + Date.now(), { cache:'no-store' })
@@ -6034,6 +6269,8 @@ function init(){
   });
   $('#settingsBtn').addEventListener('click', openSettings);
   $('#decorBtn').addEventListener('click', openDecorSheet);
+  var petChipEl = $('#petChip');
+  if(petChipEl) petChipEl.addEventListener('click', function(){ ensureAudio(); SFX.click(); openPetSheet(); });
   var infoTabsEl = document.getElementById('infoTabs');
   if(infoTabsEl) infoTabsEl.addEventListener('click', function(ev){
     var b = ev.target && ev.target.closest ? ev.target.closest('.info-tab') : null;
@@ -6074,33 +6311,263 @@ function init(){
   hideSplash();
 }
 
-/* Почта фермы. Весь вывод пользовательского текста через textContent. */
+/* Друзья и записки фермы. Пользовательский текст выводится только через textContent / escHtml. */
 (function(){
-const $id=id=>document.getElementById(id), dlg=$id('fmDialog'), body=$id('fmBody'),badge=$id('fmBadge'), note=$id('fmNote');
-let list=[],thread=null,epoch=0,active=false,catalog={},timer=null,serial=0,oldest=null,older=false,readKey='',drafts=new Map(),lastLabel='',loading=false;
+const $id=id=>document.getElementById(id), dlg=$id('fmDialog'), body=$id('fmBody'), badge=$id('fmBadge'), note=$id('fmNote');
+let list=[], thread=null, opened=false, epoch=0, active=false, catalog={}, timer=null, serial=0, oldest=null, older=false, readKey='', drafts=new Map(), lastLabel='', lastMap='', loading=false, messages=new Map();
+
 function el(tag,text,cl){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cl)e.className=cl;return e;}
-function btn(text,fn){let b=el('button',text);b.type='button';b.onclick=fn;return b;}
-const msgMap={PROFILE_NOT_READY:'Профиль ещё подключается. Проверь интернет и попробуй ещё раз.',FRIENDS_ONLY:'Переписка доступна после принятия заявки.',RATE_LIMIT:'Слишком часто. Попробуй позже.',UNAVAILABLE:'Сейчас нельзя отправить заявку.',BAD_MESSAGE:'Сообщение должно содержать от 1 до 300 символов.'};
+function btn(text,fn,cl){let b=el('button',text,cl||'fmBtn');b.type='button';b.onclick=fn;return b;}
+function peerBtn(text,peer,act,cl){let b=el('button',text,cl||'fmBtn');b.type='button';b.dataset.mailPeer=peer;b.dataset.mailAct=act;return b;}
+const msgMap={PROFILE_NOT_READY:'Профиль ещё подключается. Проверь интернет и попробуй ещё раз.',FRIENDS_ONLY:'Переписка доступна после принятия заявки.',RATE_LIMIT:'Слишком часто. Попробуй позже.',UNAVAILABLE:'Сейчас нельзя отправить заявку.',BAD_MESSAGE:'Сообщение должно содержать от 1 до 300 символов.',BAD_PEER:'Это не тот игрок, попробуй обновить список.'};
 async function rpc(op,peer,extra={}){if(!CLOUD.ready)throw Error('PROFILE_NOT_READY');let a=await new Promise(cloudAuth);if(!a)throw Error('PROFILE_NOT_READY');let r=await fetch(CLOUD.url+'/rest/v1/rpc/ff_mail',{method:'POST',headers:cloudHeaders(a.token),cache:'no-store',body:JSON.stringify({op,peer:peer||null,...extra})});if(!r.ok){let err=await r.json().catch(()=>({}));throw Error(err.message||'offline');}return r.json();}
-function err(e){let m=msgMap[e.message]||'Почта недоступна. Проверь подключение и попробуй снова.';if(dlg.open)note.textContent=m;else toast(m);}
-async function act(op,id){if(active)return;if(['remove','block'].includes(op)&&!confirm(op==='block'?'Заблокировать этот профиль?':'Убрать заявку или удалить из друзей?'))return;active=true;try{await rpc(op,id);if(op==='block'||op==='remove')drafts.delete(id);openBox();}catch(e){err(e)}finally{active=false;}}
-function badgeUpdate(){let n=list.reduce((n,p)=>n+Number(p.unread)+(p.state==='incoming'?1:0),0),from=list.filter(p=>p.unread||p.state==='incoming');badge.hidden=!n||dlg.open;badge.textContent=n?'💌 '+(from.length===1?String(from[0].name).slice(0,16)+' · ':'')+n:'';badge.title=from.length===1?'Почта от '+from[0].name:'Почта фермы';badge.setAttribute('aria-label',badge.title+', уведомлений: '+n);$id('fmMenu').lastElementChild.textContent=n?'Почта · '+n:'Почта';}
-function line(p){let row=el('div',undefined,'fmRow');row.append(el('strong',p.name+' · '+p.peer_id.slice(0,6)));if(p.state==='friends')row.append(btn(p.unread?'💌 Прочитать ('+p.unread+')':'Написать',()=>chat(p)));if(p.state==='incoming')row.append(btn('Принять',()=>act('accept',p.peer_id)));if(p.state!=='blocked')row.append(btn(p.state==='friends'?'Удалить':p.state==='sent'?'Отменить':'Отклонить',()=>act('remove',p.peer_id)),btn('Блокировать',()=>act('block',p.peer_id)));else row.append(btn('Разблокировать',()=>act('unblock',p.peer_id)));return row;}
-function draw(){body.replaceChildren();for(let [state,title] of [['incoming','Новые заявки'],['friends','Друзья'],['sent','Отправленные заявки'],['blocked','Заблокированные']]){let rows=list.filter(p=>p.state===state);if(rows.length)body.append(el('h4',title),...rows.map(line));}if(!list.length)body.append(el('p','Пока нет друзей. Открой рейтинг и нажми «В друзья» рядом с игроком.'));}
-function show(title){epoch++;thread=null;lastLabel='';note.textContent='';body.replaceChildren();$id('fmTitle').textContent=title;$id('fmBack').hidden=true;if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}badgeUpdate();}
-function close(){epoch++;thread=null;if(dlg.close)dlg.close();else dlg.removeAttribute('open');badgeUpdate();}
-function openBox(){show('📬 Почта фермы');draw();refresh(true);}
-async function refresh(force=false){if(!CLOUD.ready||document.hidden){if(force)note.textContent='Ожидаем подключения к игре…';return;}let key=++serial;try{let next=await rpc('inbox');if(key!==serial)return;list=next;badgeUpdate();if(dlg.open&&!thread){note.textContent='';let label=JSON.stringify(list);if(force||label!==lastLabel){draw();lastLabel=label;}}else if(dlg.open&&thread){if(!list.some(p=>p.peer_id===thread.peer_id&&p.state==='friends')){openBox();return;}await history(false);}}catch(e){if(dlg.open&&key===serial)err(e);}}
-function renderM(m){let v=el('div',undefined,'fmMessage'+(m.mine?' fmMine':''));v.append(el('small',(m.mine?'Ты':'Собеседник')+' · '+new Date(m.ts).toLocaleString()));if(m.k==='sticker'&&catalog[m.body]){let img=el('img');img.src=catalog[m.body].src;img.alt=catalog[m.body].label;v.append(img);}else v.append(el('span',m.k==='sticker'?'🎨 Стикер':m.body));return v;}
-let messages=new Map();async function history(prev){if(!thread||loading)return;loading=true;let gen=epoch,p=thread;try{let rows=await rpc('history',p.peer_id,prev?{cursor_id:oldest}:{});if(gen!==epoch)return;let first=!messages.size;if(prev||first)older=rows.length===40;
- if(!prev&&rows.length===40&&messages.size&&rows[0].id>Math.max(...messages.keys())){messages.clear();older=true;}
- let changed=false;for(let m of rows){if(!messages.has(m.id)){messages.set(m.id,m);changed=true;}}let ordered=Array.from(messages.values()).sort((a,b)=>a.id-b.id);oldest=ordered[0]?.id;$id('fmOlder').hidden=!older;let log=$id('fmLog');if(changed||first){let bottom=log.scrollHeight-log.clientHeight-log.scrollTop<24,h=log.scrollHeight;log.replaceChildren(...ordered.map(renderM));if(!ordered.length)log.append(el('p','Отправь первую записку!'));if(prev)log.scrollTop+=log.scrollHeight-h;else if(bottom||first)log.scrollTop=log.scrollHeight;}
- let incoming=rows.filter(m=>!m.mine).map(m=>m.id).join(',');if(incoming&&incoming!==readKey&&!document.hidden){await rpc('read',p.peer_id,{content:incoming});if(gen===epoch)readKey=incoming;}
- }catch(e){if(gen===epoch)err(e)}finally{if(gen===epoch)loading=false;}}
-function chat(p){show('💌 '+p.name);thread=p;messages=new Map();readKey='';older=false;loading=false;$id('fmBack').hidden=false;let old=btn('Показать предыдущие',()=>history(true));old.id='fmOlder';old.hidden=true;let log=el('div',undefined,'fmLog');log.id='fmLog';let input=el('textarea');input.maxLength=300;input.placeholder='Написать записку…';input.value=drafts.get(p.peer_id)||'';input.oninput=()=>drafts.set(p.peer_id,input.value);let actions=el('div',undefined,'fmRow');let sending=false;async function send(k,val){if(sending||!val.trim())return;sending=true;let gen=epoch;try{await rpc('send',p.peer_id,{kind:k,content:val});if(gen!==epoch)return;if(k==='text'&&input.value===val){input.value='';drafts.delete(p.peer_id);}note.textContent='';await history(false);}catch(e){err(e)}finally{sending=false;}}actions.append(btn('Отправить',()=>send('text',input.value)));for(let x of ['👋','🌻','❤️'])actions.append(btn(x,()=>send('text',x)));for(let [id,x] of Object.entries(catalog)){let b=btn('',()=>send('sticker',id)),img=el('img');img.src=x.src;img.alt=x.label;b.append(img);actions.append(b);}body.append(old,log,input,actions);history(false);}
-fetch('mail-stickers.json',{cache:'no-cache'}).then(r=>r.json()).then(arr=>{for(let x of arr){if(/^[a-z0-9_-]{1,40}$/.test(x.id)&&/^stickers\/[a-zA-Z0-9_-]+\.(png|webp|gif)$/.test(x.src))catalog[x.id]=x;}}).catch(()=>{});
-$id('fmMenu').onclick=openBox;badge.onclick=()=>{let pending=list.filter(p=>p.unread||p.state==='incoming');if(pending.length===1&&pending[0].state==='friends')chat(pending[0]);else openBox();};$id('fmClose').onclick=close;$id('fmBack').onclick=openBox;dlg.addEventListener('close',()=>{epoch++;thread=null;badgeUpdate()});document.addEventListener('click',async e=>{let b=e.target.closest('[data-mail-peer]');if(!b)return;let id=b.dataset.mailPeer;b.disabled=true;try{let current=await rpc('inbox'),p=current.find(x=>x.peer_id===id);if(p?.state==='friends')chat(p);else if(p)openBox();else await act('request',id);}catch(x){err(x)}finally{b.disabled=false;}});
-let originalBack=window.__ffBack;window.__ffBack=()=>{if(dlg.open){if(thread)openBox();else close();return true;}return originalBack&&originalBack();};async function poll(){clearTimeout(timer);await refresh();timer=setTimeout(poll,dlg.open?5000:12000);}document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});setTimeout(poll,2000);
+function err(e){let m=msgMap[e&&e.message]||'Друзья недоступны. Проверь подключение и попробуй снова.';if(opened)note.textContent=m;else toast(m);}
+
+function myFarmId(){let a=CLOUD.auth||cloudLoadAuth();return a&&a.uid?farmId(a.uid):'';}
+function peerInfo(id){for(let i=0;i<ratingRemote.length;i++){let p=ratingRemote[i];if(p&&p.farm_id===id)return p;}return null;}
+function avaNode(av,name){let t=document.createElement('span');t.innerHTML=avaHtml(av,name);return t.firstElementChild;}
+function applyList(next){
+  list=Array.isArray(next)?next:[];
+  let map={};list.forEach(p=>{map[p.peer_id]=p.state;});
+  window.ffFriendMap=map;
+  let m=JSON.stringify(map);
+  badgeUpdate();
+  if(m!==lastMap){lastMap=m;if(typeof renderRating==='function')renderRating();}
+}
+async function loadList(){let next=await rpc('inbox');applyList(next);}
+
+function badgeUpdate(){
+  let n=list.reduce((n,p)=>n+Number(p.unread)+(p.state==='incoming'?1:0),0);
+  let from=list.filter(p=>p.unread||p.state==='incoming');
+  badge.hidden=!n||opened;
+  badge.textContent=n?'💌 '+(from.length===1?String(from[0].name).slice(0,16)+' · ':'')+n:'';
+  badge.title=from.length===1?'Записка от '+from[0].name:'Друзья';
+  badge.setAttribute('aria-label',badge.title+', уведомлений: '+n);
+  let m=$id('fmMenu'),span=m&&m.lastElementChild;
+  if(span)span.textContent=n?'Друзья · '+n:'Друзья';
+}
+
+function candidates(){
+  let mine=myFarmId(),seen={};
+  list.forEach(p=>{seen[p.peer_id]=1;});
+  let out=[];
+  for(let i=0;i<ratingRemote.length&&out.length<5;i++){
+    let p=ratingRemote[i];
+    if(!p||!p.farm_id||p.farm_id===mine||seen[p.farm_id])continue;
+    seen[p.farm_id]=1;out.push(p);
+  }
+  return out;
+}
+function row(p){
+  let info=peerInfo(p.peer_id);
+  let name=String(p.name||(info&&info.name)||'Игрок').slice(0,16);
+  let av=(info&&info.avatar)||'';
+  let sub=p.state==='friends'?(p.unread?'💌 Новых записок: '+p.unread:'Друзья')
+    :p.state==='incoming'?'Хочет добавиться в друзья'
+    :p.state==='sent'?'Ждём ответа'
+    :'Заблокирован';
+  let r=el('div',undefined,'fr-row');
+  let who=el('div',undefined,'fr-who');
+  who.append(el('strong',name),el('small',sub));
+  r.append(avaNode(av,name),who);
+  let acts=el('div',undefined,'fr-actions');
+  if(p.state==='friends')acts.append(peerBtn(p.unread?'💌 Прочитать ('+p.unread+')':'💬 Написать',p.peer_id,'chat','fmBtn main'));
+  if(p.state==='incoming')acts.append(peerBtn('✅ Принять',p.peer_id,'accept','fmBtn main'));
+  if(p.state!=='blocked'){
+    acts.append(peerBtn(p.state==='friends'?'Удалить':p.state==='sent'?'Отменить':'Отклонить',p.peer_id,'remove','fmBtn small'));
+    acts.append(peerBtn('Блокировать',p.peer_id,'block','fmBtn small'));
+  }else{
+    acts.append(peerBtn('Разблокировать',p.peer_id,'unblock','fmBtn small'));
+  }
+  r.append(acts);
+  return r;
+}
+function ratingLink(){return btn('🏆 Открыть рейтинг',()=>{close();openRatingSheet();},'fmBtn main');}
+function drawList(){
+  body.replaceChildren();
+  let any=false;
+  [['incoming','Новые заявки'],['friends','Друзья'],['sent','Отправленные заявки'],['blocked','Заблокированные']].forEach(function(pair){
+    let rows=list.filter(p=>p.state===pair[0]);
+    if(!rows.length)return;
+    any=true;
+    body.append(el('div',pair[1],'fm-sec'));
+    rows.forEach(p=>body.append(row(p)));
+  });
+  if(!any)body.append(el('p','Пока нет друзей. Добавь кого-нибудь из списка ниже.','fmEmpty'));
+  let cand=candidates();
+  if(cand.length){
+    body.append(el('div','Кого можно добавить','fm-sec'));
+    cand.forEach(function(p){
+      let r=el('div',undefined,'fr-row');
+      let who=el('div',undefined,'fr-who');
+      who.append(el('strong',String(p.name||'Игрок').slice(0,16)),el('small','✨ '+fmtNum(p.xp)+' · место #'+p.place));
+      r.append(avaNode(p.avatar,p.name),who,peerBtn('➕ В друзья',p.farm_id,'add','fmBtn main'));
+      body.append(r);
+    });
+  }
+  if(!list.length||cand.length===0){
+    let wrap=el('div',undefined,'fmRow');
+    wrap.append(ratingLink());
+    body.append(wrap);
+  }
+}
+
+function show(title){
+  epoch++;thread=null;readKey='';note.textContent='';body.replaceChildren();lastLabel='';loading=false;messages=new Map();
+  $id('fmTitle').textContent=title;$id('fmBack').hidden=true;opened=true;
+  if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
+  badgeUpdate();
+}
+function close(){
+  epoch++;thread=null;opened=false;
+  if(dlg.close)dlg.close();else dlg.removeAttribute('open');
+  badgeUpdate();
+}
+function openBox(){show('💌 Друзья');drawList();refresh(true);}
+
+async function refresh(force){
+  if(!CLOUD.ready||document.hidden){if(force)note.textContent='Подключаемся к игре…';return;}
+  let key=++serial;
+  try{
+    let next=await rpc('inbox');
+    if(key!==serial)return;
+    applyList(next);
+    if(opened&&!thread){
+      note.textContent='';
+      let label=JSON.stringify(list);
+      if(force||label!==lastLabel){lastLabel=label;drawList();}
+    }else if(opened&&thread){
+      if(!list.some(p=>p.peer_id===thread.peer_id&&p.state==='friends')){openBox();return;}
+      await history(false);
+    }
+  }catch(e){if(opened&&key===serial)err(e);}
+}
+
+async function act(op,id){
+  if(active)return;
+  if(['remove','block'].indexOf(op)!==-1&&!confirm(op==='block'?'Заблокировать этот профиль?':'Убрать заявку или удалить из друзей?'))return;
+  active=true;
+  try{
+    await rpc(op,id);
+    if(op==='block'||op==='remove')drafts.delete(id);
+    await loadList();
+    if(opened){
+      if(thread)openBox();
+      else{lastLabel=JSON.stringify(list);drawList();}
+    }else if(op==='accept'){openBox();}
+  }catch(e){err(e);}finally{active=false;}
+}
+
+function renderM(m){
+  let v=el('div',undefined,'fmMessage'+(m.mine?' fmMine':''));
+  v.append(el('small',(m.mine?'Ты':String(thread&&thread.name||'Друг').slice(0,16))+' · '+new Date(m.ts).toLocaleString()));
+  if(m.k==='sticker'&&catalog[m.body]){let img=el('img');img.src=catalog[m.body].src;img.alt=catalog[m.body].label;v.append(img);}
+  else v.append(el('span',m.k==='sticker'?'🎨 Стикер':m.body));
+  return v;
+}
+async function history(prev){
+  if(!thread||loading)return;
+  loading=true;
+  let gen=epoch,p=thread;
+  try{
+    let rows=await rpc('history',p.peer_id,prev?{cursor_id:oldest}:{});
+    if(gen!==epoch)return;
+    let first=messages.size===0;
+    if(prev||first)older=rows.length===40;
+    if(!prev&&rows.length===40&&messages.size&&rows[0].id>Math.max(...messages.keys())){messages.clear();older=true;}
+    let changed=false;
+    for(let m of rows){if(!messages.has(m.id)){messages.set(m.id,m);changed=true;}}
+    let ordered=Array.from(messages.values()).sort((a,b)=>a.id-b.id);
+    oldest=ordered[0]?ordered[0].id:undefined;
+    let ob=$id('fmOlder');if(ob)ob.hidden=!older;
+    let log=$id('fmLog');
+    if(log&&(changed||first)){
+      let bottom=log.scrollHeight-log.clientHeight-log.scrollTop<24,h=log.scrollHeight;
+      log.replaceChildren(...ordered.map(renderM));
+      if(!ordered.length)log.append(el('p','Отправь первую записку!','fmEmpty'));
+      if(prev)log.scrollTop+=log.scrollHeight-h;
+      else if(bottom||first)log.scrollTop=log.scrollHeight;
+    }
+    let incoming=rows.filter(m=>!m.mine).map(m=>m.id).join(',');
+    if(incoming&&incoming!==readKey&&!document.hidden){
+      await rpc('read',p.peer_id,{content:incoming});
+      if(gen===epoch)readKey=incoming;
+    }
+  }catch(e){if(gen===epoch)err(e);}
+  finally{if(gen===epoch)loading=false;}
+}
+
+function chat(p){
+  show('💌 '+String(p.name||'Друг').slice(0,16));
+  thread=p;messages=new Map();readKey='';oldest=null;older=false;loading=false;
+  $id('fmBack').hidden=false;
+  let old=btn('Показать предыдущие',()=>history(true),'fmBtn small');old.id='fmOlder';old.hidden=true;
+  let log=el('div',undefined,'fmLog');log.id='fmLog';
+  let input=el('textarea');input.maxLength=300;input.placeholder='Написать записку…';input.value=drafts.get(p.peer_id)||'';
+  input.oninput=()=>drafts.set(p.peer_id,input.value);
+  let actions=el('div',undefined,'fmRow');
+  let sending=false;
+  async function send(k,val){
+    if(sending||!val.trim())return;
+    sending=true;let gen=epoch;
+    try{
+      await rpc('send',p.peer_id,{kind:k,content:val});
+      if(gen!==epoch)return;
+      if(k==='text'&&input.value===val){input.value='';drafts.delete(p.peer_id);}
+      note.textContent='';
+      await history(false);
+    }catch(e){err(e);}finally{sending=false;}
+  }
+  actions.append(btn('Отправить',()=>send('text',input.value),'fmBtn main'));
+  ['👋','🌻','❤️'].forEach(x=>actions.append(btn(x,()=>send('text',x),'fmBtn emoji')));
+  for(let id of Object.keys(catalog)){
+    let x=catalog[id],b=btn('',()=>send('sticker',id),'fmBtn emoji'),img=el('img');
+    img.src=x.src;img.alt=x.label;img.style.width='32px';img.style.height='32px';b.append(img);actions.append(b);
+  }
+  body.append(old,log,input,actions);
+  history(false);
+}
+
+fetch('mail-stickers.json',{cache:'no-cache'}).then(r=>r.json()).then(arr=>{
+  if(!Array.isArray(arr))return;
+  for(let x of arr){
+    if(x&&/^[a-z0-9_-]{1,40}$/.test(x.id)&&/^stickers\/[a-zA-Z0-9_-]+\.(png|webp|gif)$/.test(x.src)&&typeof x.label==='string')catalog[x.id]=x;
+  }
+}).catch(()=>{});
+
+$id('fmMenu').onclick=openBox;
+badge.onclick=()=>{let pending=list.filter(p=>p.unread||p.state==='incoming');if(pending.length===1&&pending[0].state==='friends')chat(pending[0]);else openBox();};
+$id('fmClose').onclick=close;
+$id('fmBack').onclick=openBox;
+dlg.addEventListener('close',()=>{opened=false;epoch++;thread=null;badgeUpdate();});
+
+document.addEventListener('click',async function(e){
+  let b=e.target.closest('[data-mail-peer]');
+  if(!b||b.getAttribute('data-busy'))return;
+  let id=b.dataset.mailPeer,action=b.dataset.mailAct||'';
+  b.setAttribute('data-busy','1');
+  try{
+    if(action==='add'||action==='request'){await act('request',id);}
+    else if(action==='accept'){await act('accept',id);}
+    else{
+      await loadList();
+      let p=list.find(x=>x.peer_id===id);
+      if(p&&p.state==='friends')chat(p);
+      else if(opened)openBox();
+      else err(Error('FRIENDS_ONLY'));
+    }
+  }catch(x){err(x);}finally{b.removeAttribute('data-busy');}
+});
+
+let originalBack=window.__ffBack;
+window.__ffBack=function(){
+  if(dlg.open){if(thread)openBox();else close();return true;}
+  return originalBack&&originalBack();
+};
+
+async function poll(){clearTimeout(timer);await refresh(false);timer=setTimeout(poll,opened?5000:12000);}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+setTimeout(poll,2000);
 })();
 
 init();

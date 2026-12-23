@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Fun Farm</string>
-    <string name="app_url" translatable="false">https://USERNAME.github.io/fun-farm/</string>
+    <string name="app_url" translatable="false">https://nochnic.github.io/fun-farm/</string>
     <string name="exit_hint">Нажмите «Назад» ещё раз, чтобы выйти</string>
 </resources>
