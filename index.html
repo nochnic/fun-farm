@@ -999,6 +999,8 @@ button.chip{border:0;font-family:inherit}
 .upd-bar.hidden{display:none}
 .upd-bar button{border:0;border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:900;font-size:12.5px;
   background:linear-gradient(180deg,#8be05a,#57b52c);color:#1d4b00;box-shadow:0 2px 0 #3d8a1c;cursor:pointer}
+#tutCard{pointer-events:none;max-height:23vh;overflow:hidden} #tutCard *{pointer-events:none}
+#mapStage:has(#tutCard:not([style*="none"])) #mapBoxWrap{top:var(--tutorial-end,0px)}
 </style>
 </head>
 <body>
@@ -4431,31 +4433,15 @@ function fmtNum(n){
 function playerName(){ return (S.profile && S.profile.name && S.profile.name.trim()) ? S.profile.name.trim() : 'Фермер'; }
 function playerAvatar(){ return (S.profile && S.profile.avatar) ? S.profile.avatar : ''; }
 function avaHtml(av, name){
-  if(av && av.indexOf('data:image/') === 0) return '<span class="ava"><img src="' + av + '" alt=""></span>';
+  if(av && av.indexOf('data:image/') === 0) return '<span class="ava"><img src="' + escHtml(av) + '" alt=""></span>';
   if(av) return '<span class="ava"><b>' + escHtml(av) + '</b></span>';
   var ch = String(name || '?').trim().charAt(0).toUpperCase() || '?';
   return '<span class="ava"><b>' + escHtml(ch) + '</b></span>';
 }
 /* Реальные игроки с сервера/общего рейтинга: [{name, avatar, xp, coins}] */
 var ratingRemote = [];
-function ratingRows(){
-  var rows = [];
-  var authNow = CLOUD.auth || cloudLoadAuth();
-  var myUid = authNow && authNow.uid ? authNow.uid : '';
-  ratingRemote.forEach(function(p){
-    if(!p || typeof p !== 'object') return;
-    if(myUid && p.uid && p.uid === myUid) return;
-    rows.push({
-      n: String(p.name || 'Игрок').slice(0, 16),
-      av: (typeof p.avatar === 'string' ? p.avatar : ''),
-      xp: Math.max(0, Math.floor(p.xp || 0)),
-      coins: Math.max(0, Math.floor(p.coins || 0))
-    });
-  });
-  rows.push({ me:true, n:playerName(), av:playerAvatar(), xp:Math.floor(S.xp), coins:Math.floor(S.coins) });
-  rows.sort(function(a, b){ return b.xp - a.xp; });
-  return rows;
-}
+function farmId(id){return ({'33572fc3-62ba-46a5-8868-d9ffaa0ff1d3':'51331355-f94d-49e0-9801-664e779237e4','6a8223f3-68d9-4732-ba15-2178a4ea3d59':'6cfedcb4-0244-48cb-b41e-d7fad4f0983e'})[id] || id;}
+function ratingRows(){var auth=CLOUD.auth||cloudLoadAuth();return ratingRemote.map(p=>({me:!!auth&&farmId(auth.uid)===p.farm_id,n:p.name,av:p.avatar,xp:p.xp,coins:p.coins,place:Number(p.place)}));}
 function rateRow(r, rank){
   var medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank);
   return '<div class="rate-row' + (r.me ? ' me' : '') + '">' +
@@ -4466,15 +4452,9 @@ function rateRow(r, rank){
   '</div>';
 }
 function ratingHtml(limit){
-  var rows = ratingRows(), myRank = 0;
-  rows.forEach(function(r, i){ if(r.me) myRank = i + 1; });
-  var top = rows.slice(0, limit || 20);
-  var html = '<div class="rate-list">' + top.map(function(r, i){ return rateRow(r, i + 1); }).join('');
-  if(myRank > top.length){
-    html += '<div class="rate-dots">…</div>' + rateRow(rows[myRank - 1], myRank);
-  }
-  html += '</div>';
-  return { html: html, myRank: myRank, total: rows.length };
+  var rows=ratingRows(), me=rows.find(r=>r.me), top=rows.filter(r=>r.place<=(limit||20));
+  if(me&&!top.includes(me))top.push(me);
+  return {html:'<div class="rate-list">'+top.map(r=>rateRow(r,r.place)).join('')+'</div>',myRank:me?me.place:0,total:ratingRemote.length?Number(ratingRemote[0].total):0};
 }
 
 /* ====================== ОБЛАЧНЫЙ РЕЙТИНГ (Supabase) ====================== */
@@ -4507,46 +4487,18 @@ function cloudInit(){
     })
     .catch(function(){});
 }
-function cloudAuth(cb){
-  var a = CLOUD.auth || cloudLoadAuth();
-  var now = Date.now();
-  if(a && a.token && a.uid && a.exp > now + 30000){ CLOUD.auth = a; cb(a); return; }
-  var done = function(res){
-    if(!res || !res.access_token || !res.user){ cb(null); return; }
-    var rec = { token: res.access_token, refresh: res.refresh_token || '', uid: res.user.id,
-      exp: now + (res.expires_in || 3600) * 1000 };
-    CLOUD.auth = rec; cloudSaveAuth(rec); cb(rec);
-  };
-  var doAnon = function(){
-    fetch(CLOUD.url + '/auth/v1/signup', {
-      method:'POST', headers: cloudHeaders(null),
-      body: JSON.stringify({ data: {}, gotrue_meta_security: {} })
-    }).then(function(r){ return r.ok ? r.json() : null; }).then(done).catch(function(){ cb(null); });
-  };
-  if(a && a.refresh){
-    fetch(CLOUD.url + '/auth/v1/token?grant_type=refresh_token', {
-      method:'POST', headers: cloudHeaders(null), body: JSON.stringify({ refresh_token: a.refresh })
-    }).then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(res){ if(res && res.access_token) done(res); else doAnon(); })
-      .catch(doAnon);
-  } else doAnon();
-}
-function cloudPull(){
-  if(!CLOUD.ready) return;
-  var url = CLOUD.url + '/rest/v1/' + encodeURIComponent(CLOUD.table) +
-    '?select=user_id,name,avatar,xp,coins&order=xp.desc&limit=100';
-  fetch(url, { method:'GET', headers: cloudHeaders(null), cache:'no-store' })
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(rows){
-      if(!Array.isArray(rows)) return;
-      ratingRemote = rows.map(function(p){
-        return { uid: p.user_id || '', name: p.name || 'Игрок', avatar: p.avatar || '', xp: p.xp || 0, coins: p.coins || 0 };
-      });
-      CLOUD.status = 'online';
-      renderRating();
-    })
-    .catch(function(){ if(CLOUD.status !== 'online') CLOUD.status = 'offline'; });
-}
+var ffLogin=null;
+function cloudAuth(cb){async function login(){let a=cloudLoadAuth()||CLOUD.auth;
+ if(a&&a.uid&&a.exp>Date.now()+30000)return CLOUD.auth=a;
+ if(a&&!a.refresh)return null;
+ let res=await fetch(CLOUD.url+(a?'/auth/v1/token?grant_type=refresh_token':'/auth/v1/signup'),{method:'POST',headers:cloudHeaders(null),body:JSON.stringify(a?{refresh_token:a.refresh}:{data:{}})});
+ if(!res.ok)return null;let r=await res.json();if(!r.user||!r.access_token||(a&&a.uid!==r.user.id))return null;
+ let rec={token:r.access_token,refresh:r.refresh_token,uid:r.user.id,exp:Date.now()+r.expires_in*1000};cloudSaveAuth(rec);return CLOUD.auth=rec;}
+ if(!ffLogin)ffLogin=(navigator.locks?navigator.locks.request('ff-auth',login):login()).catch(()=>null).finally(()=>{ffLogin=null;});ffLogin.then(cb);}
+async function cloudPull(){if(!CLOUD.ready)return;
+ try{let url=CLOUD.url+'/rest/v1/ff_rating?select=*',opts={headers:cloudHeaders(null),cache:'no-store'},res=await fetch(url+'&order=place.asc&limit=100',opts);if(!res.ok)throw Error();let list=await res.json(),a=CLOUD.auth||cloudLoadAuth();
+ if(a&&list.length===100&&!list.some(p=>p.farm_id===farmId(a.uid))){let mine=await fetch(url+'&farm_id=eq.'+encodeURIComponent(farmId(a.uid)),opts);if(mine.ok)list=list.concat(await mine.json());}
+ ratingRemote=list;CLOUD.status='online';}catch(e){CLOUD.status='offline';}renderRating();}
 function cloudAvatar(av, cb){
   /* аватар для рейтинга: эмодзи — как есть, фото — маленькой картинкой 48x48 */
   var FALLBACK = '🧑‍🌾';
@@ -4579,7 +4531,7 @@ function cloudPush(){
       h['Prefer'] = 'resolution=merge-duplicates,return=minimal';
       fetch(CLOUD.url + '/rest/v1/' + encodeURIComponent(CLOUD.table) + '?on_conflict=user_id', {
         method:'POST', headers: h, body: JSON.stringify(body)
-      }).then(function(r){ if(r.ok){ CLOUD.lastXp = xp; CLOUD.status = 'online'; } }).catch(function(){});
+      }).then(function(r){ if(r.ok){ CLOUD.lastXp=xp;CLOUD.goodName=body.name;cloudPull(); }else {r.json().then(function(err){if(err.code!=='23P01'&&err.code!=='23505')return; if(playerName()===body.name){S.profile.name=CLOUD.goodName&&CLOUD.goodName!==body.name?CLOUD.goodName:'Фермер';save();renderMenu();toast('Этот ник занят. Выбери другое имя',3000);CLOUD.lastXp=-1;cloudPush();}}).catch(function(){});} }).catch(function(){});
     });
   });
 }
@@ -4592,16 +4544,18 @@ function cloudSync(){
   if(Math.floor(S.xp) !== CLOUD.lastXp) cloudPush();
 }
 function ratingNoteHtml(r){
-  if(r.total > 1) return 'Твоё место: <b>#' + r.myRank + '</b> из ' + r.total + '.';
-  if(CLOUD.ready) return CLOUD.status === 'online' ? 'Пока в рейтинге только ты — стань первым в топе! 🏆' : 'Рейтинг загружается…';
-  return 'Пока в рейтинге только ты — реальные игроки появятся здесь, когда игра выйдет в сеть.';
+  if(!CLOUD.ready)return 'Общий рейтинг не подключён.';
+  if(CLOUD.status==='offline')return 'Не удалось обновить рейтинг.';
+  if(CLOUD.status!=='online')return 'Рейтинг загружается…';
+  return 'Всего профилей: '+r.total+'.'+(r.myRank?' Твоё место: #'+r.myRank+'.':'');
 }
 function renderRating(){
   var el = document.getElementById('ratingList');
   if(!el) return;
   var r = ratingHtml(20);
   var note = document.getElementById('ratingNote');
-  if(note) note.textContent = r.total > 1 ? ('Место #' + r.myRank + ' из ' + r.total) : 'Пока только ты';
+  if(note) note.textContent=ratingNoteHtml(r);
+  var panel=document.getElementById('ffRatingBody');if(panel)panel.innerHTML=ratingNoteHtml(r)+r.html;
   el.innerHTML = r.html +
     '<div class="rate-note">Рейтинг считается по опыту ✨. ' + ratingNoteHtml(r) +
     ' Имя и аватар меняются в главном меню 🏠</div>';
@@ -4609,8 +4563,7 @@ function renderRating(){
 function openRatingSheet(){
   var r = ratingHtml(20);
   openSheet('<div class="sheet-head"><h3>🏆 Рейтинг игроков</h3><button class="sheet-close" id="sheetClose" type="button" aria-label="Закрыть">✕</button></div>' +
-    '<div class="sheet-text">Рейтинг считается по опыту ✨. ' + ratingNoteHtml(r) + '</div>' +
-    r.html +
+    '<div id="ffRatingBody">'+ratingNoteHtml(r)+r.html+'</div>' +
     '<div class="sheet-note">Имя и аватар можно поменять в главном меню 🏠</div>');
   cloudSync();
   SFX.click();
@@ -5774,7 +5727,7 @@ function mapResize(keepView){
     fy = (vh / 2 - cam.y) / cam.h;
   }
   var hd = $('#hud');
-  cam.top = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
+  cam.top = hd ? Math.max(0,hd.getBoundingClientRect().bottom-box.getBoundingClientRect().top):0;
   cam.vw = vw; cam.vh = vh;
   if(vw >= vh){
     /* широкий экран: карта целиком помещается под HUD, без обрезки */
@@ -5971,7 +5924,7 @@ function hideSplash(){
 }
 
 /* ====================== ОБНОВЛЕНИЯ ====================== */
-var APP_VERSION = '1.0.1';
+var APP_VERSION = '1.0.4';
 function checkUpdate(){
   if(location.protocol !== 'http:' && location.protocol !== 'https:') return;
   fetch('version.json?ts=' + Date.now(), { cache:'no-store' })
@@ -6102,6 +6055,8 @@ function init(){
   initMapGestures();
   setTimeout(mapHintOff, 9000);
   setHudVar();
+  var tc=document.getElementById('tutCard');function tutorialLayout(){var box=document.getElementById('mapBoxWrap');var end=tc.offsetHeight?Math.ceil(tc.getBoundingClientRect().bottom+4):0;box.style.top=end+'px';mapResize(true);}
+  if(window.ResizeObserver){var tr=new ResizeObserver(tutorialLayout);tr.observe(tc);tr.observe(document.getElementById('hud'));}window.addEventListener('resize',tutorialLayout);tutorialLayout();
   window.addEventListener('resize', setHudVar);
   $('#sheetWrap').addEventListener('click', function(e){
     if(e.target === $('#sheetWrap')) closeSheet();
