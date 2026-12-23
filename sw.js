@@ -1,5 +1,5 @@
 /* Fun Farm — service worker: офлайн-кэш + автообновление */
-const VERSION = '1.0.4';
+const VERSION = '1.0.5';
 const CACHE = 'fun-farm-' + VERSION;
 const INDEX = new URL('./index.html', self.location).href;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon.svg'];
@@ -13,7 +13,7 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('fun-farm-') && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

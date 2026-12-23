@@ -1001,6 +1001,7 @@ button.chip{border:0;font-family:inherit}
   background:linear-gradient(180deg,#8be05a,#57b52c);color:#1d4b00;box-shadow:0 2px 0 #3d8a1c;cursor:pointer}
 #tutCard{pointer-events:none;max-height:23vh;overflow:hidden} #tutCard *{pointer-events:none}
 #mapStage:has(#tutCard:not([style*="none"])) #mapBoxWrap{top:var(--tutorial-end,0px)}
+#fmBadge{position:fixed;right:8px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:155;background:#ffecab;border-radius:24px;padding:6px 10px;border:1px solid #bf975e}#fmDialog{width:min(94vw,460px);max-height:85dvh;overflow:auto;border:0;border-radius:16px;background:#fffaf0;color:#422f1b;padding:14px}#fmDialog::backdrop{background:#31201566}#fmDialog header,.fmRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#fmClose{margin-left:auto}#fmDialog button,.fmFriend{padding:6px 9px;border:1px solid #ddcea8;background:#fff3c8;color:#493b23;border-radius:10px;cursor:pointer}.fmFriend{font-size:10px}.fmRow{padding:6px 0}.fmRow strong{width:100%}#fmNote{color:#7a4210;font-size:13px}.fmLog{height:min(35vh,270px);overflow:auto}.fmMessage{margin:6px 20% 6px 0;background:#ebf1db;padding:8px;border-radius:10px;overflow-wrap:anywhere;white-space:pre-wrap}.fmMine{margin:6px 0 6px 20%;background:#ffebbb}.fmMessage small{display:block;font-size:10px}.fmMessage img{width:72px}.fmRow img{width:32px}#fmBody textarea{box-sizing:border-box;width:100%;margin:8px 0}#fmDialog [hidden],#fmBadge[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1151,6 +1152,7 @@ button.chip{border:0;font-family:inherit}
   <div class="sheet" id="sheet"></div>
 </div>
 
+<button id="fmBadge" type="button" hidden></button><dialog id="fmDialog" aria-labelledby="fmTitle"><header><button id="fmBack" hidden>← Почта</button><strong id="fmTitle"></strong><button id="fmClose" aria-label="Закрыть">✕</button></header><div id="fmNote" role="status"></div><div id="fmBody"></div></dialog>
 <div id="toast" class="toast"></div>
 <div id="updBar" class="upd-bar hidden"><span>🌱 Вышло обновление Fun Farm</span><button id="updBtn" type="button">Обновить</button></div>
 
@@ -1162,6 +1164,7 @@ button.chip{border:0;font-family:inherit}
     <div class="menu-profile" id="menuProfile"></div>
     <button class="btn green big" id="menuPlay" type="button">▶️ Продолжить игру</button>
     <div class="menu-grid">
+      <button class="menu-btn" id="fmMenu" type="button"><b>💌</b><span>Почта</span></button>
       <button class="menu-btn" id="menuRating" type="button"><b>🏆</b><span>Рейтинг</span></button>
       <button class="menu-btn" id="menuStats" type="button"><b>📊</b><span>Статистика</span></button>
       <button class="menu-btn" id="menuSettings" type="button"><b>⚙️</b><span>Настройки</span></button>
@@ -4441,7 +4444,7 @@ function avaHtml(av, name){
 /* Реальные игроки с сервера/общего рейтинга: [{name, avatar, xp, coins}] */
 var ratingRemote = [];
 function farmId(id){return ({'33572fc3-62ba-46a5-8868-d9ffaa0ff1d3':'51331355-f94d-49e0-9801-664e779237e4','6a8223f3-68d9-4732-ba15-2178a4ea3d59':'6cfedcb4-0244-48cb-b41e-d7fad4f0983e'})[id] || id;}
-function ratingRows(){var auth=CLOUD.auth||cloudLoadAuth();return ratingRemote.map(p=>({me:!!auth&&farmId(auth.uid)===p.farm_id,n:p.name,av:p.avatar,xp:p.xp,coins:p.coins,place:Number(p.place)}));}
+function ratingRows(){var auth=CLOUD.auth||cloudLoadAuth();return ratingRemote.map(p=>({peer:p.farm_id,me:!!auth&&farmId(auth.uid)===p.farm_id,n:p.name,av:p.avatar,xp:p.xp,coins:p.coins,place:Number(p.place)}));}
 function rateRow(r, rank){
   var medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank);
   return '<div class="rate-row' + (r.me ? ' me' : '') + '">' +
@@ -4449,6 +4452,7 @@ function rateRow(r, rank){
     avaHtml(r.av, r.n) +
     '<span class="rate-name">' + escHtml(r.n) + (r.me ? ' <i>ты</i>' : '') + '</span>' +
     '<span class="rate-vals"><b>✨ ' + fmtNum(r.xp) + '</b><small>🪙 ' + fmtNum(r.coins) + '</small></span>' +
+    (!r.me&&r.peer?'<button type="button" class="fmFriend" data-mail-peer="'+escHtml(r.peer)+'">В друзья</button>':'')+
   '</div>';
 }
 function ratingHtml(limit){
@@ -5924,7 +5928,7 @@ function hideSplash(){
 }
 
 /* ====================== ОБНОВЛЕНИЯ ====================== */
-var APP_VERSION = '1.0.4';
+var APP_VERSION = '1.0.5';
 function checkUpdate(){
   if(location.protocol !== 'http:' && location.protocol !== 'https:') return;
   fetch('version.json?ts=' + Date.now(), { cache:'no-store' })
@@ -6069,6 +6073,35 @@ function init(){
   checkUpdate();
   hideSplash();
 }
+
+/* Почта фермы. Весь вывод пользовательского текста через textContent. */
+(function(){
+const $id=id=>document.getElementById(id), dlg=$id('fmDialog'), body=$id('fmBody'),badge=$id('fmBadge'), note=$id('fmNote');
+let list=[],thread=null,epoch=0,active=false,catalog={},timer=null,serial=0,oldest=null,older=false,readKey='',drafts=new Map(),lastLabel='',loading=false;
+function el(tag,text,cl){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cl)e.className=cl;return e;}
+function btn(text,fn){let b=el('button',text);b.type='button';b.onclick=fn;return b;}
+const msgMap={PROFILE_NOT_READY:'Профиль ещё подключается. Проверь интернет и попробуй ещё раз.',FRIENDS_ONLY:'Переписка доступна после принятия заявки.',RATE_LIMIT:'Слишком часто. Попробуй позже.',UNAVAILABLE:'Сейчас нельзя отправить заявку.',BAD_MESSAGE:'Сообщение должно содержать от 1 до 300 символов.'};
+async function rpc(op,peer,extra={}){if(!CLOUD.ready)throw Error('PROFILE_NOT_READY');let a=await new Promise(cloudAuth);if(!a)throw Error('PROFILE_NOT_READY');let r=await fetch(CLOUD.url+'/rest/v1/rpc/ff_mail',{method:'POST',headers:cloudHeaders(a.token),cache:'no-store',body:JSON.stringify({op,peer:peer||null,...extra})});if(!r.ok){let err=await r.json().catch(()=>({}));throw Error(err.message||'offline');}return r.json();}
+function err(e){let m=msgMap[e.message]||'Почта недоступна. Проверь подключение и попробуй снова.';if(dlg.open)note.textContent=m;else toast(m);}
+async function act(op,id){if(active)return;if(['remove','block'].includes(op)&&!confirm(op==='block'?'Заблокировать этот профиль?':'Убрать заявку или удалить из друзей?'))return;active=true;try{await rpc(op,id);if(op==='block'||op==='remove')drafts.delete(id);openBox();}catch(e){err(e)}finally{active=false;}}
+function badgeUpdate(){let n=list.reduce((n,p)=>n+Number(p.unread)+(p.state==='incoming'?1:0),0),from=list.filter(p=>p.unread||p.state==='incoming');badge.hidden=!n||dlg.open;badge.textContent=n?'💌 '+(from.length===1?String(from[0].name).slice(0,16)+' · ':'')+n:'';badge.title=from.length===1?'Почта от '+from[0].name:'Почта фермы';badge.setAttribute('aria-label',badge.title+', уведомлений: '+n);$id('fmMenu').lastElementChild.textContent=n?'Почта · '+n:'Почта';}
+function line(p){let row=el('div',undefined,'fmRow');row.append(el('strong',p.name+' · '+p.peer_id.slice(0,6)));if(p.state==='friends')row.append(btn(p.unread?'💌 Прочитать ('+p.unread+')':'Написать',()=>chat(p)));if(p.state==='incoming')row.append(btn('Принять',()=>act('accept',p.peer_id)));if(p.state!=='blocked')row.append(btn(p.state==='friends'?'Удалить':p.state==='sent'?'Отменить':'Отклонить',()=>act('remove',p.peer_id)),btn('Блокировать',()=>act('block',p.peer_id)));else row.append(btn('Разблокировать',()=>act('unblock',p.peer_id)));return row;}
+function draw(){body.replaceChildren();for(let [state,title] of [['incoming','Новые заявки'],['friends','Друзья'],['sent','Отправленные заявки'],['blocked','Заблокированные']]){let rows=list.filter(p=>p.state===state);if(rows.length)body.append(el('h4',title),...rows.map(line));}if(!list.length)body.append(el('p','Пока нет друзей. Открой рейтинг и нажми «В друзья» рядом с игроком.'));}
+function show(title){epoch++;thread=null;lastLabel='';note.textContent='';body.replaceChildren();$id('fmTitle').textContent=title;$id('fmBack').hidden=true;if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}badgeUpdate();}
+function close(){epoch++;thread=null;if(dlg.close)dlg.close();else dlg.removeAttribute('open');badgeUpdate();}
+function openBox(){show('📬 Почта фермы');draw();refresh(true);}
+async function refresh(force=false){if(!CLOUD.ready||document.hidden){if(force)note.textContent='Ожидаем подключения к игре…';return;}let key=++serial;try{let next=await rpc('inbox');if(key!==serial)return;list=next;badgeUpdate();if(dlg.open&&!thread){note.textContent='';let label=JSON.stringify(list);if(force||label!==lastLabel){draw();lastLabel=label;}}else if(dlg.open&&thread){if(!list.some(p=>p.peer_id===thread.peer_id&&p.state==='friends')){openBox();return;}await history(false);}}catch(e){if(dlg.open&&key===serial)err(e);}}
+function renderM(m){let v=el('div',undefined,'fmMessage'+(m.mine?' fmMine':''));v.append(el('small',(m.mine?'Ты':'Собеседник')+' · '+new Date(m.ts).toLocaleString()));if(m.k==='sticker'&&catalog[m.body]){let img=el('img');img.src=catalog[m.body].src;img.alt=catalog[m.body].label;v.append(img);}else v.append(el('span',m.k==='sticker'?'🎨 Стикер':m.body));return v;}
+let messages=new Map();async function history(prev){if(!thread||loading)return;loading=true;let gen=epoch,p=thread;try{let rows=await rpc('history',p.peer_id,prev?{cursor_id:oldest}:{});if(gen!==epoch)return;let first=!messages.size;if(prev||first)older=rows.length===40;
+ if(!prev&&rows.length===40&&messages.size&&rows[0].id>Math.max(...messages.keys())){messages.clear();older=true;}
+ let changed=false;for(let m of rows){if(!messages.has(m.id)){messages.set(m.id,m);changed=true;}}let ordered=Array.from(messages.values()).sort((a,b)=>a.id-b.id);oldest=ordered[0]?.id;$id('fmOlder').hidden=!older;let log=$id('fmLog');if(changed||first){let bottom=log.scrollHeight-log.clientHeight-log.scrollTop<24,h=log.scrollHeight;log.replaceChildren(...ordered.map(renderM));if(!ordered.length)log.append(el('p','Отправь первую записку!'));if(prev)log.scrollTop+=log.scrollHeight-h;else if(bottom||first)log.scrollTop=log.scrollHeight;}
+ let incoming=rows.filter(m=>!m.mine).map(m=>m.id).join(',');if(incoming&&incoming!==readKey&&!document.hidden){await rpc('read',p.peer_id,{content:incoming});if(gen===epoch)readKey=incoming;}
+ }catch(e){if(gen===epoch)err(e)}finally{if(gen===epoch)loading=false;}}
+function chat(p){show('💌 '+p.name);thread=p;messages=new Map();readKey='';older=false;loading=false;$id('fmBack').hidden=false;let old=btn('Показать предыдущие',()=>history(true));old.id='fmOlder';old.hidden=true;let log=el('div',undefined,'fmLog');log.id='fmLog';let input=el('textarea');input.maxLength=300;input.placeholder='Написать записку…';input.value=drafts.get(p.peer_id)||'';input.oninput=()=>drafts.set(p.peer_id,input.value);let actions=el('div',undefined,'fmRow');let sending=false;async function send(k,val){if(sending||!val.trim())return;sending=true;let gen=epoch;try{await rpc('send',p.peer_id,{kind:k,content:val});if(gen!==epoch)return;if(k==='text'&&input.value===val){input.value='';drafts.delete(p.peer_id);}note.textContent='';await history(false);}catch(e){err(e)}finally{sending=false;}}actions.append(btn('Отправить',()=>send('text',input.value)));for(let x of ['👋','🌻','❤️'])actions.append(btn(x,()=>send('text',x)));for(let [id,x] of Object.entries(catalog)){let b=btn('',()=>send('sticker',id)),img=el('img');img.src=x.src;img.alt=x.label;b.append(img);actions.append(b);}body.append(old,log,input,actions);history(false);}
+fetch('mail-stickers.json',{cache:'no-cache'}).then(r=>r.json()).then(arr=>{for(let x of arr){if(/^[a-z0-9_-]{1,40}$/.test(x.id)&&/^stickers\/[a-zA-Z0-9_-]+\.(png|webp|gif)$/.test(x.src))catalog[x.id]=x;}}).catch(()=>{});
+$id('fmMenu').onclick=openBox;badge.onclick=()=>{let pending=list.filter(p=>p.unread||p.state==='incoming');if(pending.length===1&&pending[0].state==='friends')chat(pending[0]);else openBox();};$id('fmClose').onclick=close;$id('fmBack').onclick=openBox;dlg.addEventListener('close',()=>{epoch++;thread=null;badgeUpdate()});document.addEventListener('click',async e=>{let b=e.target.closest('[data-mail-peer]');if(!b)return;let id=b.dataset.mailPeer;b.disabled=true;try{let current=await rpc('inbox'),p=current.find(x=>x.peer_id===id);if(p?.state==='friends')chat(p);else if(p)openBox();else await act('request',id);}catch(x){err(x)}finally{b.disabled=false;}});
+let originalBack=window.__ffBack;window.__ffBack=()=>{if(dlg.open){if(thread)openBox();else close();return true;}return originalBack&&originalBack();};async function poll(){clearTimeout(timer);await refresh();timer=setTimeout(poll,dlg.open?5000:12000);}document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});setTimeout(poll,2000);
+})();
 
 init();
 
